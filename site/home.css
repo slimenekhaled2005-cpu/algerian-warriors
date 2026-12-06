@@ -445,3 +445,14 @@ footer small {
     transition: none;
   }
 }
+
+.aw-dock,.aw-dock *{box-sizing:border-box}.aw-dock{position:fixed;z-index:200;inset:auto auto max(8px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);width:min(calc(100% - 16px),574px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;gap:2px;margin:0;padding:5px;background:#181819f5;border:1px solid #49494c;border-radius:17px;box-shadow:0 10px 35px #0008;color:#e8e7e4;font:13px/1.2 Arial,sans-serif;text-align:center;backdrop-filter:blur(16px)}
+.aw-dock>a,.aw-dock>button{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;min-height:49px;min-width:0;margin:0;padding:3px 0;color:inherit;background:none;border:0;border-radius:10px;font:inherit;letter-spacing:normal;text-decoration:none;cursor:pointer}.aw-dock svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}.aw-dock .current{background:#383031}.aw-dock .current:after{position:absolute;content:'';bottom:1px;width:15px;height:2px;background:#ef7379}.aw-dock a:hover,.aw-dock button:hover{background:#343435}.aw-dock :focus-visible{outline:2px solid white;outline-offset:-2px}.aw-menu{position:absolute;bottom:calc(100% + 8px);inset-inline:0;display:grid;max-height:52svh;overflow:auto;background:#1b1b1d;border:1px solid #515154;border-radius:14px;padding:6px}.aw-menu a{display:block;text-align:start;padding:12px;color:#eee;text-decoration:none}.aw-menu [aria-current]{border-inline-start:3px solid #c54c53}
+@media(max-width:430px){.aw-dock{font-size:10px}}
+body:has(.aw-dock){padding-bottom:calc(var(--aw-dock-height,64px) + 16px + env(safe-area-inset-bottom))}
+.animated-shield{position:relative;display:inline-block;width:min(100%,400px);line-height:0}
+.hero .animated-shield img{width:100%}
+.red-sweep{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 3px #f22) drop-shadow(0 0 7px #b50000)}
+.red-beam{opacity:0;transform-box:fill-box;animation:red-pass 1.3s linear .6s both}
+@keyframes red-pass{0%{transform:translateX(-55%);opacity:0}12%,88%{opacity:1}100%{transform:translateX(55%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.red-sweep{display:none}.red-beam{animation:none}}
