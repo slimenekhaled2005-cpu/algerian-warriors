@@ -113,18 +113,33 @@ async function playEntrance() {
   backdrop.setAttribute("aria-hidden", "true");
   document.body.append(backdrop);
   shield.classList.add("entering");
-  const timing = {duration: 1800, fill: "both"};
+  const revealMs = 600;
+  const sweepMs = 2100;
+  const pauseMs = 450;
+  const travelMs = 1750;
+  const travelStart = revealMs + sweepMs + pauseMs;
+  const duration = travelStart + travelMs;
+  const timing = {duration, fill: "both"};
+  const beam = shield.querySelector(".red-beam").getAnimations()[0];
+  if (beam) {
+    beam.effect.updateTiming({delay: revealMs, duration: sweepMs});
+    beam.currentTime = 0;
+    beam.play();
+  }
   const flight = shield.animate([
-    {transform: centered + " translateY(10px) scale(.90)", opacity: 0.25, offset: 0},
-    {transform: centered, opacity: 1, offset: 0.24},
-    {transform: centered, opacity: 1, offset: 0.44, easing: "cubic-bezier(.45,0,.15,1)"},
+    {transform: centered, opacity: 0.15, offset: 0},
+    {transform: centered, opacity: 1, offset: revealMs / duration},
+    {transform: centered, opacity: 1, offset: travelStart / duration, easing: "cubic-bezier(.45,0,.15,1)"},
     {transform: "none", opacity: 1}
   ], timing);
-  const fade = backdrop.animate([{opacity: .92}, {opacity: .92, offset: .4}, {opacity: 0}], timing);
+  const fade = backdrop.animate([
+    {opacity: .92}, {opacity: .92, offset: travelStart / duration}, {opacity: 0}
+  ], timing);
   try { sessionStorage.setItem("awShieldEntrance", "1"); } catch {}
   const events = new AbortController();
   function finish() {
     events.abort();
+    if (beam) beam.finish();
     flight.cancel();
     fade.cancel();
     backdrop.remove();
