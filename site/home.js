@@ -89,3 +89,51 @@ if (activity)
       if (data?.operations?.length) setInterval(renderActivities, 60000);
     })
     .catch(() => {});
+
+async function playEntrance() {
+  const shield = document.querySelector(".animated-shield");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  if (!shield || motion.matches || location.hash || document.hidden) return;
+  try {
+    if (sessionStorage.getItem("awShieldEntrance")) return;
+  } catch {}
+  const started = performance.now();
+  await shield.querySelector("img").decode().catch(() => {});
+  if (performance.now() - started > 1600 || scrollY > 4 || document.hidden || motion.matches ||
+      document.activeElement !== document.body) return;
+
+  const box = shield.getBoundingClientRect();
+  if (!box.width || !box.height) return;
+  const x = (innerWidth - box.width) / 2 - box.left;
+  const y = (innerHeight - box.height) / 2 - box.top;
+  const scale = Math.min(270, innerWidth * 0.40) / box.width;
+  const centered = `translate(${x}px, ${y}px) scale(${scale})`;
+  const backdrop = document.createElement("div");
+  backdrop.className = "entrance-backdrop";
+  backdrop.setAttribute("aria-hidden", "true");
+  document.body.append(backdrop);
+  shield.classList.add("entering");
+  const timing = {duration: 1800, fill: "both"};
+  const flight = shield.animate([
+    {transform: centered + " translateY(10px) scale(.90)", opacity: 0.25, offset: 0},
+    {transform: centered, opacity: 1, offset: 0.24},
+    {transform: centered, opacity: 1, offset: 0.44, easing: "cubic-bezier(.45,0,.15,1)"},
+    {transform: "none", opacity: 1}
+  ], timing);
+  const fade = backdrop.animate([{opacity: .92}, {opacity: .92, offset: .4}, {opacity: 0}], timing);
+  try { sessionStorage.setItem("awShieldEntrance", "1"); } catch {}
+  const events = new AbortController();
+  function finish() {
+    events.abort();
+    flight.cancel();
+    fade.cancel();
+    backdrop.remove();
+    shield.classList.remove("entering");
+  }
+  for (const event of ["pointerdown", "keydown", "scroll", "resize", "pagehide"]) {
+    window.addEventListener(event, finish, {once: true, passive: true, signal: events.signal});
+  }
+  motion.addEventListener("change", finish, {once:true, signal: events.signal});
+  flight.onfinish = finish;
+}
+playEntrance();
