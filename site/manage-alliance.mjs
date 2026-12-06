@@ -35,7 +35,7 @@ else if(action==='status'){
   await get('INSERT OR REPLACE INTO alliance_profiles(ref,profile) VALUES(?,?)').run(ref,JSON.stringify(profile));
 }else if(action==='operation'){
   const data=JSON.parse(readFileSync(arg,'utf8'));
-  const operation=publicFields(data,['name','description','image','date','location','status']);
+  const operation=publicFields(data,['name','description','image','date','location','status','category']);
   if(!Array.isArray(data.clubs)||!data.clubs.length)throw Error('Supply participating club references');
   for(const id of data.clubs)if(!(await get("SELECT p.ref FROM alliance_profiles p JOIN alliance_requests r ON p.ref=r.ref WHERE r.status='APPROVED' AND p.ref=?").get(id)))throw Error('Approved published club required');
   await get('INSERT OR REPLACE INTO alliance_operations(id,operation) VALUES(?,?)').run(ref,JSON.stringify({...operation,clubs:data.clubs}));

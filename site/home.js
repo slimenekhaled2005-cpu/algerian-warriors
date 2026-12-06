@@ -1,0 +1,91 @@
+const root = document.documentElement;
+const menu = document.querySelector("#menu");
+const nav = document.querySelector("#nav");
+function closeMenu() {
+  menu.setAttribute("aria-expanded", "false");
+  nav.classList.remove("open");
+}
+menu?.addEventListener("click", () => {
+  menu.setAttribute("aria-expanded", String(nav.classList.toggle("open")));
+});
+nav?.addEventListener("click", closeMenu);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && nav?.classList.contains("open")) {
+    closeMenu();
+    menu.focus();
+  }
+});
+const ar = () => root.lang === "ar";
+const translate = (en, arabic) => (ar() ? arabic : en);
+function localize() {
+  if (!activity) {
+    document.title = translate("About Algerian Warriors", "عن مبادرة Algerian Warriors");
+    return;
+  }
+  document.querySelector(".privacy").href = "/privacy-" + root.lang;
+  document.title = translate(
+    "Algerian Warriors | Education, community and projects",
+    "Algerian Warriors | التعليم والمجتمع والمشاريع",
+  );
+  document.querySelector(".photo").alt = translate("The Warrior’s Journal", "دفتر المحارب");
+  renderActivities();
+}
+document.querySelector("#language").addEventListener("click", () => {
+  root.lang = ar() ? "en" : "ar";
+  root.dir = ar() ? "rtl" : "ltr";
+  try {
+    localStorage.awLanguage = root.lang;
+  } catch {}
+  localize();
+});
+let directory;
+const activity = document.querySelector("#activity");
+function renderActivities() {
+  activity.replaceChildren();
+  activity.hidden = !directory?.allies?.length && !directory?.operations?.length;
+  if (activity.hidden) return;
+  if (directory.allies.length) {
+    const count = document.createElement("p");
+    count.textContent =
+      translate("Confirmed clubs in the public directory", "النوادي المؤكّدة في الدليل العام") +
+      " · " +
+      new Intl.NumberFormat(root.lang).format(directory.allies.length);
+    activity.append(count);
+  }
+  if (!directory.operations.length) return;
+  const heading = document.createElement("h3");
+  heading.textContent = translate("Documented club activities", "أنشطة النوادي الموثّقة");
+  activity.append(heading);
+  for (const event of directory.operations) {
+    const card = document.createElement("article");
+    const title = document.createElement("h4");
+    title.textContent = event.name;
+    const notes = document.createElement("p");
+    const clubs = event.clubs.map((ref) => directory.allies.find((club) => club.ref === ref)?.name);
+    const fields = [...clubs, event.category, event.location, event.date, event.description].filter(Boolean);
+    // A date without an explicit event time and zone cannot support a precise countdown.
+    if (/T\d\d:\d\d.*(?:Z|[+-]\d\d:\d\d)$/.test(event.date)) {
+      const minutes = Math.ceil((Date.parse(event.date) - Date.now()) / 60000);
+      if (minutes > 0)
+        fields.push(
+          new Intl.RelativeTimeFormat(root.lang).format(
+            minutes < 60 ? minutes : Math.ceil(minutes / 60),
+            minutes < 60 ? "minute" : "hour",
+          ),
+        );
+    }
+    notes.textContent = fields.join(" · ");
+    card.append(title, notes);
+    activity.append(card);
+  }
+}
+localize();
+if (activity)
+  fetch("/api/alliance/directory")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      directory = data;
+      renderActivities();
+      if (data?.operations?.length) setInterval(renderActivities, 60000);
+    })
+    .catch(() => {});
