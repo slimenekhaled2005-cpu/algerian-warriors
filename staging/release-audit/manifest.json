@@ -1,0 +1,454 @@
+{
+  "production": {
+    "deployment": "dpl_6969VQL2fcLC2byxcLQTWJg7CPnk",
+    "files": [
+      {
+        "path": "about.html",
+        "uid": "3b30122bc1309eba058deaed50079ee0942690d3"
+      },
+      {
+        "path": "alliance-store.mjs",
+        "uid": "7f65081cf779aeb7fe209f99798bab0efb242bb4"
+      },
+      {
+        "path": "alliance.html",
+        "uid": "2bb7bf90728017293e3d3b84e802f5121b32c44b"
+      },
+      {
+        "path": "alliance.js",
+        "uid": "85d98a7373d1c11e50f4b18a0975fc35c1d91519"
+      },
+      {
+        "path": "api/index.mjs",
+        "uid": "f5d60ec7a3b7f8ad4bdd12b2e5cfd9055a367867"
+      },
+      {
+        "path": "app.js",
+        "uid": "a8f92e6d50c0dc7b536593e0d90ef7dde65c5bbb"
+      },
+      {
+        "path": "aw-delivery-rates.mjs",
+        "uid": "bf0548e8702e58b8f4605a34b0889b9798706cee"
+      },
+      {
+        "path": "aw.css",
+        "uid": "7ae4b5340887462584d73894a54854fd8ee3f16d"
+      },
+      {
+        "path": "brand.mjs",
+        "uid": "fdabdc427149937e44bbf07330f90862fbcc3d59"
+      },
+      {
+        "path": "checkout.js",
+        "uid": "7200673a4aa10d7a17a0c6d58fa6de49339dd832"
+      },
+      {
+        "path": "destination-picker.js",
+        "uid": "a71dc0c99bad9ff9fd2aff95df35287aca0704e0"
+      },
+      {
+        "path": "dock.js",
+        "uid": "7242eb13b6c97e0dcbe0bea4d67d279293fe15c0"
+      },
+      {
+        "path": "export-orders.mjs",
+        "uid": "54fe1eb8bb860ad400b6da2d547ff6f37e4961a3"
+      },
+      {
+        "path": "home.css",
+        "uid": "1452841c29aba285278bc7e0fa21c57f153fcd77"
+      },
+      {
+        "path": "home.html",
+        "uid": "f99ef06363b42a927544990548c64d6cbb7c809d"
+      },
+      {
+        "path": "home.js",
+        "uid": "391eaee2233f3adfcfbaa3b6cf3862627ccc6385"
+      },
+      {
+        "path": "identity/apple-touch-icon.png",
+        "uid": "187882e7327936d3e2f4231c08ebcead33491072"
+      },
+      {
+        "path": "identity/favicon-16x16.png",
+        "uid": "a60dc4d26e215be6236e33758c7a08747807ed95"
+      },
+      {
+        "path": "identity/favicon-192x192.png",
+        "uid": "5962d8e28c831071ea4d23efba584927c12fc15a"
+      },
+      {
+        "path": "identity/favicon-32x32.png",
+        "uid": "e0bd57265fdf1edeb0a245f852c29964141e213c"
+      },
+      {
+        "path": "identity/favicon-48x48.png",
+        "uid": "02b05d790815655acfc1b6d3214732da6feb8f39"
+      },
+      {
+        "path": "identity/favicon-512x512.png",
+        "uid": "01e8a059515591e26241276d2a307cdbe5d418ee"
+      },
+      {
+        "path": "identity/favicon-96x96.png",
+        "uid": "77836e6b6b73cddcad23e1f3abe73ed1265e6692"
+      },
+      {
+        "path": "identity/favicon.ico",
+        "uid": "b6597d34caa63acbc9a77872858fe04902583882"
+      },
+      {
+        "path": "identity/robots.txt",
+        "uid": "50e01a2da606451194dace3921c886484c4ac13e"
+      },
+      {
+        "path": "identity/site.webmanifest",
+        "uid": "32eb0a91f8a91f25600cdd46f44461ad0848e836"
+      },
+      {
+        "path": "join.html",
+        "uid": "4eca21a11585308d312bd0abc3c2e5f8a43b2e2b"
+      },
+      {
+        "path": "journal-orders.mjs",
+        "uid": "87100715e6d6cac08e4cfb83e2d5c4c8471e95e0"
+      },
+      {
+        "path": "journal.html",
+        "uid": "696274bde3b29694aa2b358afc1a74880ed2ed45"
+      },
+      {
+        "path": "locations.mjs",
+        "uid": "632611c81821027c76779fba2210b8a210dc419c"
+      },
+      {
+        "path": "order.html",
+        "uid": "3f2e2045eb69744e25cda3f714358224eeecc431"
+      },
+      {
+        "path": "philosophy.html",
+        "uid": "15b3522bd790038db7a754a6e7052143ce885303"
+      },
+      {
+        "path": "photos/1.webp",
+        "uid": "a3e0866b2c50d13ebd120907a0765d7c0b2d1f8e"
+      },
+      {
+        "path": "photos/2.webp",
+        "uid": "09938d1221db2bc31eb1cf162ec23f85bea38e4d"
+      },
+      {
+        "path": "photos/3.webp",
+        "uid": "bb1800a073579217e529ef6d36ca875d85563fb8"
+      },
+      {
+        "path": "photos/4.webp",
+        "uid": "ed5793f236ca9fb90aba7f4953d4d1e0c7a92c0e"
+      },
+      {
+        "path": "photos/5.webp",
+        "uid": "59e2118073dff4930dbd6854375747df4af706e8"
+      },
+      {
+        "path": "photos/shield.png",
+        "uid": "56d3ef4b77d5bde1e0c518cb9934ca440a6fda40"
+      },
+      {
+        "path": "privacy-ar.html",
+        "uid": "fab7639dd055c877084f56bb0e0bab822095419e"
+      },
+      {
+        "path": "privacy-en.html",
+        "uid": "6d81227155aa44c3cf8e01d0fafa2c2322439434"
+      },
+      {
+        "path": "server.mjs",
+        "uid": "f1eef1f859fd5c0a214679f2aa063d8c50e1a5ba"
+      },
+      {
+        "path": "staging-database.mjs",
+        "uid": "06e46d669fef3d3b84f188601d8a3198a0e1ffa6"
+      },
+      {
+        "path": "vercel.json",
+        "uid": "87b036105526a2c9a1edd2b99d45ab02d272ff63"
+      }
+    ]
+  },
+  "candidate": {
+    "deployment": "dpl_7jcHH341ipjmn5TaosCN1XFKJEZV",
+    "files": [
+      {
+        "path": "about.html",
+        "uid": "3b30122bc1309eba058deaed50079ee0942690d3"
+      },
+      {
+        "path": "admin-auth.mjs",
+        "uid": "dc5770064c75ad43c12246303cef0897127850ac"
+      },
+      {
+        "path": "admin.css",
+        "uid": "113b7653ba18182a49251da1e003c8b72f73595b"
+      },
+      {
+        "path": "admin.mjs",
+        "uid": "7d89972278643952aad0990fdffecd34ea095bcf"
+      },
+      {
+        "path": "alliance-store.mjs",
+        "uid": "7f65081cf779aeb7fe209f99798bab0efb242bb4"
+      },
+      {
+        "path": "alliance.html",
+        "uid": "2bb7bf90728017293e3d3b84e802f5121b32c44b"
+      },
+      {
+        "path": "alliance.js",
+        "uid": "85d98a7373d1c11e50f4b18a0975fc35c1d91519"
+      },
+      {
+        "path": "api/index.mjs",
+        "uid": "5c13973191b1b39ef5c8a1df7e43519ca0d377ec"
+      },
+      {
+        "path": "app.js",
+        "uid": "a8f92e6d50c0dc7b536593e0d90ef7dde65c5bbb"
+      },
+      {
+        "path": "aw-delivery-rates.mjs",
+        "uid": "bf0548e8702e58b8f4605a34b0889b9798706cee"
+      },
+      {
+        "path": "aw.css",
+        "uid": "7ae4b5340887462584d73894a54854fd8ee3f16d"
+      },
+      {
+        "path": "brand.mjs",
+        "uid": "db944b01a52048273d3d09c88ec24ba8ae7e4e24"
+      },
+      {
+        "path": "browser.mjs",
+        "uid": "8dc8790ce079bfcb97499cf71070c1e185287a61"
+      },
+      {
+        "path": "checkout.js",
+        "uid": "7ae3ff94c2346424c74e80b03a9f83ea17dfe734"
+      },
+      {
+        "path": "destination-picker.js",
+        "uid": "a71dc0c99bad9ff9fd2aff95df35287aca0704e0"
+      },
+      {
+        "path": "dock.js",
+        "uid": "7242eb13b6c97e0dcbe0bea4d67d279293fe15c0"
+      },
+      {
+        "path": "export-orders.mjs",
+        "uid": "54fe1eb8bb860ad400b6da2d547ff6f37e4961a3"
+      },
+      {
+        "path": "home.css",
+        "uid": "1452841c29aba285278bc7e0fa21c57f153fcd77"
+      },
+      {
+        "path": "home.html",
+        "uid": "f99ef06363b42a927544990548c64d6cbb7c809d"
+      },
+      {
+        "path": "home.js",
+        "uid": "391eaee2233f3adfcfbaa3b6cf3862627ccc6385"
+      },
+      {
+        "path": "identity/apple-touch-icon.png",
+        "uid": "187882e7327936d3e2f4231c08ebcead33491072"
+      },
+      {
+        "path": "identity/favicon-16x16.png",
+        "uid": "a60dc4d26e215be6236e33758c7a08747807ed95"
+      },
+      {
+        "path": "identity/favicon-192x192.png",
+        "uid": "5962d8e28c831071ea4d23efba584927c12fc15a"
+      },
+      {
+        "path": "identity/favicon-32x32.png",
+        "uid": "e0bd57265fdf1edeb0a245f852c29964141e213c"
+      },
+      {
+        "path": "identity/favicon-48x48.png",
+        "uid": "02b05d790815655acfc1b6d3214732da6feb8f39"
+      },
+      {
+        "path": "identity/favicon-512x512.png",
+        "uid": "01e8a059515591e26241276d2a307cdbe5d418ee"
+      },
+      {
+        "path": "identity/favicon-96x96.png",
+        "uid": "77836e6b6b73cddcad23e1f3abe73ed1265e6692"
+      },
+      {
+        "path": "identity/favicon.ico",
+        "uid": "b6597d34caa63acbc9a77872858fe04902583882"
+      },
+      {
+        "path": "identity/robots.txt",
+        "uid": "50e01a2da606451194dace3921c886484c4ac13e"
+      },
+      {
+        "path": "identity/site.webmanifest",
+        "uid": "32eb0a91f8a91f25600cdd46f44461ad0848e836"
+      },
+      {
+        "path": "internal/staging-handler.mjs",
+        "uid": "f5d60ec7a3b7f8ad4bdd12b2e5cfd9055a367867"
+      },
+      {
+        "path": "join.html",
+        "uid": "4eca21a11585308d312bd0abc3c2e5f8a43b2e2b"
+      },
+      {
+        "path": "journal-orders.mjs",
+        "uid": "2b1e412bf736ed55b1d8f389f2d05424fa8fc067"
+      },
+      {
+        "path": "journal.html",
+        "uid": "696274bde3b29694aa2b358afc1a74880ed2ed45"
+      },
+      {
+        "path": "locations.mjs",
+        "uid": "632611c81821027c76779fba2210b8a210dc419c"
+      },
+      {
+        "path": "meta-frame.js",
+        "uid": "aece49ffa9124efdbc6dcb79ab5b9508a593a417"
+      },
+      {
+        "path": "meta-queue.mjs",
+        "uid": "6c7cfa154a71afc64665576c7f04fffceb125211"
+      },
+      {
+        "path": "meta-tracking-base.mjs",
+        "uid": "75ed7e35ead4b990749f85fb7ccafd18bf7d174c"
+      },
+      {
+        "path": "meta-tracking.mjs",
+        "uid": "65246c6e180f49f996b58b9d84757d3d2713db4c"
+      },
+      {
+        "path": "meta-ui.js",
+        "uid": "342c4ac2c4d72e2085e88d0e4fd176ff4d695049"
+      },
+      {
+        "path": "operations.mjs",
+        "uid": "a5f0025a5947c3a0a843ec711c78c92707c168f8"
+      },
+      {
+        "path": "order-notifications.mjs",
+        "uid": "7023bcf51bce1b469b84e181fee1144c7f91d650"
+      },
+      {
+        "path": "order.html",
+        "uid": "3f2e2045eb69744e25cda3f714358224eeecc431"
+      },
+      {
+        "path": "package.json",
+        "uid": "00fe1ef652db543c82d10cfe87f7e4096a103010"
+      },
+      {
+        "path": "philosophy.html",
+        "uid": "15b3522bd790038db7a754a6e7052143ce885303"
+      },
+      {
+        "path": "photos/1.webp",
+        "uid": "a3e0866b2c50d13ebd120907a0765d7c0b2d1f8e"
+      },
+      {
+        "path": "photos/2.webp",
+        "uid": "09938d1221db2bc31eb1cf162ec23f85bea38e4d"
+      },
+      {
+        "path": "photos/3.webp",
+        "uid": "bb1800a073579217e529ef6d36ca875d85563fb8"
+      },
+      {
+        "path": "photos/4.webp",
+        "uid": "ed5793f236ca9fb90aba7f4953d4d1e0c7a92c0e"
+      },
+      {
+        "path": "photos/5.webp",
+        "uid": "59e2118073dff4930dbd6854375747df4af706e8"
+      },
+      {
+        "path": "photos/shield.png",
+        "uid": "56d3ef4b77d5bde1e0c518cb9934ca440a6fda40"
+      },
+      {
+        "path": "privacy-ar.html",
+        "uid": "e00dccc3defdbd75efc8a3d408da011a777e9df2"
+      },
+      {
+        "path": "privacy-en.html",
+        "uid": "5323f9fb52ec2e8cce4ed3ee62f87a05486839d6"
+      },
+      {
+        "path": "server.mjs",
+        "uid": "a2b6217f042761e04bd3b593bd305f68089b156d"
+      },
+      {
+        "path": "staging-database.mjs",
+        "uid": "132f343755aec96968d0eaa752f60c937faf01f4"
+      },
+      {
+        "path": "tests/command-center.mjs",
+        "uid": "3eaaa362d6a622ed06896d1732cd96d18bd4a846"
+      },
+      {
+        "path": "tests/isolate.mjs",
+        "uid": "3eaff4bddd87a8841fc10d7b89b897fbd3cce72c"
+      },
+      {
+        "path": "tests/order-notifications.mjs",
+        "uid": "77e493634f3b060ced8c5fd270d44cbd3270366a"
+      },
+      {
+        "path": "tests/release-guard.mjs",
+        "uid": "b7fc360ed520418cd0ad64db5df657cf1ff0fbc1"
+      },
+      {
+        "path": "vercel.json",
+        "uid": "b2f4a6037a858663edb970d9d82798595165eb76"
+      }
+    ]
+  },
+  "changed": [
+    "api/index.mjs",
+    "brand.mjs",
+    "checkout.js",
+    "journal-orders.mjs",
+    "privacy-ar.html",
+    "privacy-en.html",
+    "server.mjs",
+    "staging-database.mjs",
+    "vercel.json"
+  ],
+  "added": [
+    "admin-auth.mjs",
+    "admin.css",
+    "admin.mjs",
+    "browser.mjs",
+    "internal/staging-handler.mjs",
+    "meta-frame.js",
+    "meta-queue.mjs",
+    "meta-tracking-base.mjs",
+    "meta-tracking.mjs",
+    "meta-ui.js",
+    "operations.mjs",
+    "order-notifications.mjs",
+    "package.json",
+    "tests/command-center.mjs",
+    "tests/isolate.mjs",
+    "tests/order-notifications.mjs",
+    "tests/release-guard.mjs"
+  ]
+}
