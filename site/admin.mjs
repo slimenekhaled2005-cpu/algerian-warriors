@@ -108,7 +108,7 @@ const heading=s=>'<h1>'+esc(s)+'</h1>';
 export async function admin(db,req,res,url){
   for(const [k,v] of Object.entries({'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff',
     'Referrer-Policy':'same-origin','X-Frame-Options':'DENY','Content-Security-Policy':"default-src 'none'; img-src 'self'; style-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"}))res.setHeader(k,v);
-  const route=url.pathname.slice(7)||'overview', q=url.searchParams;
+  const route=url.pathname.slice(7).replace(/\/+$/,'')||'overview', q=url.searchParams;
   if(route==='style.css'&&req.method==='GET'){res.setHeader('Content-Type','text/css');return res.end(readFileSync(new URL('./admin.css',import.meta.url)))}
   const s=await session(db,req);
   if(req.method==='POST'){
@@ -140,6 +140,8 @@ export async function admin(db,req,res,url){
       '<p class="muted">'+(verify?'Enter the 8-digit code in your private Telegram chat.':'Request a code in the authorized AW Telegram chat.')+'</p>'+
       form(verify?'verify':'login',null,hidden('reference',q.get('ref'))+(verify?field('code','Sign-in code','','inputmode="numeric" autocomplete="one-time-code" maxlength="8" required'):'')+btn(verify?'Verify code':'Send sign-in code'))+'</section>',null,route==='overview'||verify?200:401);
   }
+  // Authenticated users revisiting sign-in or verification must return to the dashboard.
+  if(route==='login'||route==='verify')return redirect(res,refPath(q.get('ref')));
   if(route==='shipments.csv'){
     const rows=await db.prepare("SELECT * FROM aw_orders WHERE status='READY TO SHIP' ORDER BY submitted_at").all();
     res.writeHead(200,{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="AW-shipments.csv"'});

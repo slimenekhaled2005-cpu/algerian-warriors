@@ -1,0 +1,1 @@
+AW-TECH-003 Preview-only deployment overrides. Overlay api/index.mjs and vercel.json on the staging source root; place tests/command-center.mjs in root tests/ with ../site/ imports rewritten to ../. Never use these overrides for production. Deployment dpl_J6JWNqehUU8LujaAXs3tAa9RXbj4 reused the previous preview assets; full source parity is not asserted.

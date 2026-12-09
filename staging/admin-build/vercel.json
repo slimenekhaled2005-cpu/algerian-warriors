@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
+  ],
+  "functions": {
+    "api/index.mjs": {
+      "includeFiles": "{*.html,*.js,*.css,photos/*,identity/*}"
+    }
+  },
+  "buildCommand": "node tests/command-center.mjs && mkdir -p public && cp photos/shield.png public/aw-shield.png",
+  "outputDirectory": "public",
+  "installCommand": ""
+}

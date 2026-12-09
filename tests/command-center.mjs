@@ -52,3 +52,34 @@ assert.equal(await session(db,{headers:{}}),null);
 db.exec('UPDATE aw_sessions SET expires=0');assert.equal(await session(db,auth),undefined);
 await logout(db,res,s);assert.equal(db.prepare('SELECT COUNT(*) n FROM aw_sessions').get().n,0);
 console.log('PASS: workflow, settlement, idempotent restoration, concurrent last unit, first 30 allocation, tariff validation, CSV, auth, throttling and session expiry');
+
+const {admin}=await import('../site/admin.mjs');
+const {createHash}=await import('node:crypto');
+const testKey='a'.repeat(64), testDigest=createHash('sha256').update(testKey).digest('hex');
+db.prepare('INSERT INTO aw_sessions(digest,csrf,expires) VALUES(?,?,unixepoch()+3600)').run(testDigest,'fixture-csrf');
+async function checkPage(path,headers={},method='GET') {
+ const result={headers:{}};
+ const response={setHeader(k,v){result.headers[k]=v},writeHead(code,h){result.code=code;Object.assign(result.headers,h)},end(body=''){result.body=body}};
+ await admin(db,{method,headers,socket:{encrypted:true}},response,new URL(path,'https://example.test'));
+ return result;
+}
+const guest=await checkPage('/admin/overview');
+assert.equal(guest.code,200);assert.match(guest.body,/Administrator sign-in/);assert.doesNotMatch(guest.body,/Synthetic/);
+const guestOrders=await checkPage('/admin/orders');assert.equal(guestOrders.code,401);assert.doesNotMatch(guestOrders.body,/Synthetic/);
+assert.equal(guest.headers['X-Frame-Options'],'DENY');assert.match(guest.headers['Cache-Control'],/no-store/);
+const sessionHeaders={cookie:'__Host-aw-session='+testKey};
+for(const section of ['overview','orders','inventory','finances','logistics','notifications','settings']){
+ const p=await checkPage('/admin/'+section,sessionHeaders);assert.equal(p.code,200);assert.match(p.body,/AW — COMMAND CENTER/);
+ if(section==='inventory')assert.match(p.body,/Latest inventory movements/);
+ if(section==='orders')assert.match(p.body,/Synthetic/);
+}
+for(const route of ['/admin/verify','/admin/login','/admin/verify?ref=https%3A%2F%2Fexample.org']){
+ const p=await checkPage(route,sessionHeaders);assert.equal(p.code,303);assert.equal(p.headers.Location,'/admin/overview');
+}
+const deep=await checkPage('/admin/verify?ref='+encodeURIComponent(reference),sessionHeaders);
+assert.equal(deep.code,303);assert.equal(deep.headers.Location,'/admin/order?ref='+encodeURIComponent(reference));
+assert.equal((await checkPage('/admin/overview/',sessionHeaders)).code,200);
+assert.match((await checkPage('/admin/verify')).body,/Verify sign-in/);
+const denied=await checkPage('/admin/adjust',{host:'example.test',origin:'https://other.test','sec-fetch-site':'cross-site','content-type':'application/x-www-form-urlencoded'},'POST');
+assert.equal(denied.code,403);
+console.log('AW-TECH-003 PASS: authenticated redirects, safe deep links, all admin pages, unauthenticated denial, CSRF and inventory fixtures');
