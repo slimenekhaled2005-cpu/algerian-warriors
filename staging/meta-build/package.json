@@ -1,0 +1,13 @@
+{
+  "name": "meta-build",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild entry.mjs --bundle --platform=node --format=esm --external:../internal/staging-handler.mjs --external:../staging-database.mjs --external:../meta-tracking.mjs --outfile=entry-built.mjs"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@vercel/functions": "3.12.2",
+    "esbuild": "0.28.2"
+  }
+}

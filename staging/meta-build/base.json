@@ -1,0 +1,190 @@
+[
+  {
+    "file": "about.html",
+    "sha": "3b30122bc1309eba058deaed50079ee0942690d3"
+  },
+  {
+    "file": "alliance-store.mjs",
+    "sha": "7f65081cf779aeb7fe209f99798bab0efb242bb4"
+  },
+  {
+    "file": "alliance.html",
+    "sha": "2bb7bf90728017293e3d3b84e802f5121b32c44b"
+  },
+  {
+    "file": "alliance.js",
+    "sha": "85d98a7373d1c11e50f4b18a0975fc35c1d91519"
+  },
+  {
+    "file": "api/index.mjs",
+    "sha": "5eaaeea52baa1da3af6788bcdae5159153ca7b98"
+  },
+  {
+    "file": "app.js",
+    "sha": "a8f92e6d50c0dc7b536593e0d90ef7dde65c5bbb"
+  },
+  {
+    "file": "aw-delivery-rates.mjs",
+    "sha": "bf0548e8702e58b8f4605a34b0889b9798706cee"
+  },
+  {
+    "file": "aw.css",
+    "sha": "7ae4b5340887462584d73894a54854fd8ee3f16d"
+  },
+  {
+    "file": "brand.mjs",
+    "sha": "fdabdc427149937e44bbf07330f90862fbcc3d59"
+  },
+  {
+    "file": "checkout.js",
+    "sha": "814adb2ebe3fe1ae193620e3d02879a83fe542c3"
+  },
+  {
+    "file": "destination-picker.js",
+    "sha": "a71dc0c99bad9ff9fd2aff95df35287aca0704e0"
+  },
+  {
+    "file": "dock.js",
+    "sha": "7242eb13b6c97e0dcbe0bea4d67d279293fe15c0"
+  },
+  {
+    "file": "export-orders.mjs",
+    "sha": "54fe1eb8bb860ad400b6da2d547ff6f37e4961a3"
+  },
+  {
+    "file": "home.css",
+    "sha": "1452841c29aba285278bc7e0fa21c57f153fcd77"
+  },
+  {
+    "file": "home.html",
+    "sha": "f99ef06363b42a927544990548c64d6cbb7c809d"
+  },
+  {
+    "file": "home.js",
+    "sha": "391eaee2233f3adfcfbaa3b6cf3862627ccc6385"
+  },
+  {
+    "file": "identity/apple-touch-icon.png",
+    "sha": "187882e7327936d3e2f4231c08ebcead33491072"
+  },
+  {
+    "file": "identity/favicon-16x16.png",
+    "sha": "a60dc4d26e215be6236e33758c7a08747807ed95"
+  },
+  {
+    "file": "identity/favicon-192x192.png",
+    "sha": "5962d8e28c831071ea4d23efba584927c12fc15a"
+  },
+  {
+    "file": "identity/favicon-32x32.png",
+    "sha": "e0bd57265fdf1edeb0a245f852c29964141e213c"
+  },
+  {
+    "file": "identity/favicon-48x48.png",
+    "sha": "02b05d790815655acfc1b6d3214732da6feb8f39"
+  },
+  {
+    "file": "identity/favicon-512x512.png",
+    "sha": "01e8a059515591e26241276d2a307cdbe5d418ee"
+  },
+  {
+    "file": "identity/favicon-96x96.png",
+    "sha": "77836e6b6b73cddcad23e1f3abe73ed1265e6692"
+  },
+  {
+    "file": "identity/favicon.ico",
+    "sha": "b6597d34caa63acbc9a77872858fe04902583882"
+  },
+  {
+    "file": "identity/robots.txt",
+    "sha": "50e01a2da606451194dace3921c886484c4ac13e"
+  },
+  {
+    "file": "identity/site.webmanifest",
+    "sha": "32eb0a91f8a91f25600cdd46f44461ad0848e836"
+  },
+  {
+    "file": "internal/staging-handler.mjs",
+    "sha": "f5d60ec7a3b7f8ad4bdd12b2e5cfd9055a367867"
+  },
+  {
+    "file": "join.html",
+    "sha": "4eca21a11585308d312bd0abc3c2e5f8a43b2e2b"
+  },
+  {
+    "file": "journal-orders.mjs",
+    "sha": "87100715e6d6cac08e4cfb83e2d5c4c8471e95e0"
+  },
+  {
+    "file": "journal.html",
+    "sha": "696274bde3b29694aa2b358afc1a74880ed2ed45"
+  },
+  {
+    "file": "locations.mjs",
+    "sha": "632611c81821027c76779fba2210b8a210dc419c"
+  },
+  {
+    "file": "meta-frame.js",
+    "sha": "aece49ffa9124efdbc6dcb79ab5b9508a593a417"
+  },
+  {
+    "file": "meta-tracking.mjs",
+    "sha": "b5e2d3dbf172fce2cfa683294d5e71c09cfd8e40"
+  },
+  {
+    "file": "meta-ui.js",
+    "sha": "0dc48e891a6ee1a194207e1f7d696ecebd41a13e"
+  },
+  {
+    "file": "order.html",
+    "sha": "3f2e2045eb69744e25cda3f714358224eeecc431"
+  },
+  {
+    "file": "philosophy.html",
+    "sha": "15b3522bd790038db7a754a6e7052143ce885303"
+  },
+  {
+    "file": "photos/1.webp",
+    "sha": "a3e0866b2c50d13ebd120907a0765d7c0b2d1f8e"
+  },
+  {
+    "file": "photos/2.webp",
+    "sha": "09938d1221db2bc31eb1cf162ec23f85bea38e4d"
+  },
+  {
+    "file": "photos/3.webp",
+    "sha": "bb1800a073579217e529ef6d36ca875d85563fb8"
+  },
+  {
+    "file": "photos/4.webp",
+    "sha": "ed5793f236ca9fb90aba7f4953d4d1e0c7a92c0e"
+  },
+  {
+    "file": "photos/5.webp",
+    "sha": "59e2118073dff4930dbd6854375747df4af706e8"
+  },
+  {
+    "file": "photos/shield.png",
+    "sha": "56d3ef4b77d5bde1e0c518cb9934ca440a6fda40"
+  },
+  {
+    "file": "privacy-ar.html",
+    "sha": "723d6cfca7638921ccdcb022d3be6e8ae31f9d6b"
+  },
+  {
+    "file": "privacy-en.html",
+    "sha": "d82a5a6bb85dcdb8136b18de2f29f216a3858b6e"
+  },
+  {
+    "file": "server.mjs",
+    "sha": "f1eef1f859fd5c0a214679f2aa063d8c50e1a5ba"
+  },
+  {
+    "file": "staging-database.mjs",
+    "sha": "06e46d669fef3d3b84f188601d8a3198a0e1ffa6"
+  },
+  {
+    "file": "vercel.json",
+    "sha": "87b036105526a2c9a1edd2b99d45ab02d272ff63"
+  }
+]
