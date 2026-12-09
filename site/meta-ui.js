@@ -19,7 +19,7 @@
   function start(){
     if(frame || !pages.includes(location.pathname) || !granted())return;
     frame=document.createElement('iframe');frame.hidden=true;frame.setAttribute('sandbox','allow-scripts');
-    frame.referrerPolicy='no-referrer';frame.onload=()=>{ready=true;queue.splice(0).forEach(fn=>fn());};
+    frame.referrerPolicy='origin';frame.onload=()=>{ready=true;queue.splice(0).forEach(fn=>fn());};
     frame.src='/aw-meta/frame';document.body.append(frame);
     const visit=history.state?.awVisit||crypto.randomUUID();
     history.replaceState({...history.state,awVisit:visit},'');

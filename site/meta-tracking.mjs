@@ -66,7 +66,9 @@ export function withMeta(handler,getDb,env=process.env,post=fetch,defer=null) {
       return completion;
     }
     if(req.method==='GET' && id && req.url==='/aw-meta/frame') {
-      return send(res,200,'text/html','<!doctype html><meta name="referrer" content="no-referrer"><script src="/aw-meta/frame.js" data-pixel="'+id+'"></script>');
+      // Inline trusted bootstrap: avoid Vercel SSO redirects inside the opaque sandbox.
+      const bootstrap = "// This sandbox has an opaque origin and cannot access checkout fields or parent URLs.\nconst pixel=document.currentScript.dataset.pixel;\nlet active=false;\nconst allowed=new Set(['PageView','ViewContent','InitiateCheckout','OrderPlaced']);\naddEventListener('message',({source,origin,data})=>{\n  if(source!==parent || origin!==new URL(location.href).origin || !allowed.has(data?.name)) return;\n  if(!active) {\n    active=true;\n    const fbq=window.fbq=function(){fbq.callMethod ? fbq.callMethod.apply(fbq,arguments) : fbq.queue.push(arguments);};\n    window._fbq=fbq; fbq.push=fbq; fbq.loaded=true; fbq.version='2.0'; fbq.queue=[];\n    fbq('set','autoConfig',false,pixel);\n    fbq('init',pixel);\n    const script=document.createElement('script');script.async=true;\n    script.src='https://connect.facebook.net/en_US/fbevents.js'; document.head.append(script);\n  }\n  window.fbq(data.name==='OrderPlaced'?'trackCustom':'track',data.name,data.params,{eventID:data.id});\n});\n";
+      return send(res,200,'text/html','<!doctype html><meta name="referrer" content="no-referrer"><script data-pixel="'+id+'">'+bootstrap+'</script>');
     }
     if(req.method==='GET' && id && ['/aw-meta/ui.js','/aw-meta/frame.js'].includes(req.url))
       return send(res,200,'text/javascript',readFileSync(new URL(req.url.endsWith('ui.js')?'./meta-ui.js':'./meta-frame.js',import.meta.url)));
