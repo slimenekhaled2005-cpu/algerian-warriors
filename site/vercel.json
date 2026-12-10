@@ -1,0 +1,22 @@
+{
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
+  ],
+  "functions": {
+    "api/index.mjs": {
+      "includeFiles": "{*.html,*.js,*.css,photos/*,identity/*}"
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/retention",
+      "schedule": "15 3 * * *"
+    }
+  ],
+  "buildCommand": "mkdir -p public && cp photos/shield.png public/aw-shield.png",
+  "outputDirectory": "public",
+  "installCommand": "npm ci --ignore-scripts"
+}

@@ -1,0 +1,403 @@
+<!doctype html><html lang="en"><link rel="stylesheet" href="/aw.css"><script defer src="/dock.js"></script><meta charset=utf-8><!--aw-identity--><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Warrior’s Journal | Algerian Warriors</title><style>*{box-sizing:border-box}body{margin:0;background:#141415;color:#f2efea;font:16px/1.5 system-ui}header,main{max-width:1200px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;letter-spacing:.12em}main{display:grid;grid-template-columns:1.6fr 1fr;gap:4vw;align-items:center;padding-block:6vh}figure{margin:0;min-width:0}#photo{width:100%;display:block;aspect-ratio:1.5;touch-action:pan-y}nav{display:flex;gap:5px;padding-top:10px}button{color:inherit;background:#222;border:1px solid #555;padding:8px;cursor:pointer}nav button{width:20%;padding:2px}nav img{width:100%;display:block}button[aria-pressed=true]{border:2px solid #da5959}h1{font:clamp(38px,5vw,76px)/1.02 Georgia,serif;margin:12px 0}figcaption{margin-top:8px;color:#ccc}@media(max-width:740px){main{display:flex;flex-direction:column;align-items:stretch;padding-top:22px;gap:20px}}.gallery-slide{position:relative}
+.gallery-story{position:absolute;top:50%;left:5%;width:40%;transform:translateY(-50%);padding:12px;background:#141415ce;border-inline-start:2px solid #da5959;font:400 clamp(24px,1.9vw,30px)/1.28 Baskervville,"Baskerville Old Face",Georgia,serif;text-wrap:pretty}
+.gallery-story[data-side="back"]{left:auto;right:5%}
+:lang(ar).gallery-story{font-family:"Noto Naskh Arabic","Traditional Arabic","Geeza Pro",Georgia,serif;line-height:1.55}.gallery-story p{margin:0}
+.gallery-story a:not([hidden]){display:inline-flex;align-items:center;min-height:44px;font:inherit;font-size:.78em;margin-top:6px;color:inherit;text-underline-offset:4px}
+@media(max-width:960px){.gallery-story,.gallery-story[data-side="back"]{position:static;width:auto;transform:none;margin-top:12px;padding:10px 16px;font-size:clamp(20px,5.4vw,22px)}}
+aw-journal-gallery {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  --awj-charcoal: #181819;
+  --awj-line: #464649;
+  --awj-red: #ed293e;
+  --awj-text: #f2f2f4;
+}
+.awj-stage {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--awj-charcoal);
+  border-radius: .4rem;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  perspective: 1500px;
+}
+.awj-stage:focus-visible, .awj-control:focus-visible {
+  outline: 2px solid var(--awj-red);
+  outline-offset: 4px;
+}
+.awj-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+}
+.awj-image[hidden] { display: none; }
+.awj-effects {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  perspective: inherit;
+}
+.awj-leaf {
+  position: absolute;
+  top: 9.1%;
+  height: 80.7%;
+  width: 38%;
+  transform-style: preserve-3d;
+  direction: ltr;
+}
+.awj-leaf.forward { left: 50%; transform-origin: left center; }
+.awj-leaf.backward { left: 12%; transform-origin: right center; }
+.awj-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.awj-face.back { transform: rotateY(180deg); }
+.awj-face .awj-image {
+  inset: auto;
+  top: -11.276%;
+  width: 263.158%;
+  height: 123.916%;
+}
+.awj-face .awj-image.left { left: -31.579%; }
+.awj-face .awj-image.right { left: -131.579%; }
+.awj-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0b0b0c55, #0b0b0c0a 28%, #0b0b0c44);
+}
+.awj-meta {
+  margin-block-start: .7rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .75rem;
+  align-items: center;
+  color: var(--awj-text);
+}
+.awj-status { margin: 0; display: grid; gap: .22rem; font-size: .9rem; line-height: 1.35; }
+.awj-count { font: 600 .7rem/1.5 ui-monospace, monospace; color: #c8c8cd; letter-spacing: .12em; }
+.awj-controls { display: flex; gap: .45rem; align-items: center; }
+.awj-control {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--awj-line);
+  border-radius: .38rem;
+  background: transparent;
+  color: var(--awj-text);
+  font: inherit;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+.awj-control:hover:not([aria-disabled="true"]) { border-color: var(--awj-red); }
+.awj-control[aria-disabled="true"] { opacity: .4; cursor: default; }
+.awj-track {
+  margin-block-start: .8rem;
+  position: relative;
+  height: 1px;
+  background: var(--awj-line);
+}
+.awj-marker, .awj-pulse {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 10px;
+  height: 2px;
+  transform: translate(-50%, -50%);
+  border-radius: 1px;
+  background: var(--awj-red);
+}
+.awj-pulse {
+  opacity: 0;
+  width: 17px;
+  box-shadow: 0 0 8px 1px #ed293e88;
+}
+.awj-error { color: var(--awj-text); font-size: .85rem; }
+
+.gallery-story{z-index:1}
+.awj-stage[data-transition] + .gallery-story{visibility:hidden}
+#orderLink{display:inline-block;background:#eeeae4;color:#171718;padding:12px 22px;text-decoration:none;border-radius:3px}</style><header><!--aw-brand--><button id="language"></button></header><main><aw-journal-gallery></aw-journal-gallery><section><small>A5</small><h1></h1><p id="tag"></p><strong id="price"></strong><p id="delivery"></p><a id="orderLink" href="/order"></a></section></main><script type="module">
+const storyCopy = {
+  front: [
+    'A 90-day journal to plan your weeks, track your daily habits, and see how far you’ve come.',
+    'دفتر يمتدّ على 90 يومًا لتخطّط لأسابيعك، وتتابع عاداتك اليومية، وتراجع تقدّمك.'
+  ],
+  back: [
+    'On the first page, you made yourself a promise. What did you learn on the days you kept it? Share your experience with the Algerian Warriors community.',
+    'في أول صفحة كتبتَ وعدًا لنفسك. ماذا علّمتك الأيام التي وفيتَ فيها بوعدك؟ شارك تجربتك مع مجتمع Algerian Warriors.'
+  ]
+};
+
+const slides = [
+  ['Front cover', 'الغلاف الأمامي'],
+  ['AW pattern and Personal Promise', 'نقش AW والوعد الشخصي'],
+  ['Week 01 Plan and Daily Discipline', 'خطة الأسبوع الأول والانضباط اليومي'],
+  ['90 Days Review and Proof of Progress', 'مراجعة 90 يوم وإثبات التقدّم'],
+  ['Back cover with QR code and serial number', 'الغلاف الخلفي مع رمز QR والرقم التسلسلي'],
+].map((labels, i) => ({
+  labels,
+  url: `/photos/${i + 1}.webp`,
+}));
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const cache = new Map();
+function decode(index) {
+  if (!cache.has(index)) {
+    const image = new Image();
+    image.src = slides[index].url;
+    cache.set(index, image.decode().catch(error => {
+      cache.delete(index);
+      throw error;
+    }));
+  }
+  return cache.get(index);
+}
+function imageFor(index, extra = '') {
+  const element = new Image(1536, 1024);
+  element.className = `awj-image ${extra}`.trim();
+  element.src = slides[index].url;
+  element.alt = '';
+  element.draggable = false;
+  return element;
+}
+class AWJournalGallery extends HTMLElement {
+  index = 0;
+  busy = false;
+  active = [];
+  gesture = null;
+
+  connectedCallback() {
+    if (this.stage) {
+      reducedMotion.addEventListener('change', this.onMotionChange);
+      return;
+    }
+    this.setAttribute('role', 'region');
+    this.dir = this.arabic ? 'rtl' : 'ltr';
+    this.setAttribute('aria-label', this.arabic ? 'معرض دفتر المحارب' : 'The Warrior’s Journal gallery');
+    this.innerHTML = `
+      <div class="gallery-slide"><div class="awj-stage" tabindex="0">
+        <div class="awj-effects" aria-hidden="true"></div>
+      </div>
+      <div class="gallery-story" hidden><p></p><a href="/join" hidden></a></div></div>
+      <nav class="awj-thumbnails"></nav>
+      <div class="awj-meta">
+        <p class="awj-status" role="status" aria-live="polite" aria-atomic="true">
+          <span class="awj-count" dir="ltr"></span><span class="awj-caption"></span>
+        </p>
+        <div class="awj-controls">
+          <button type="button" class="awj-control" data-step="-1"></button>
+          <button type="button" class="awj-control" data-step="1"></button>
+        </div>
+      </div>
+      <div class="awj-track" dir="ltr" aria-hidden="true">
+        <span class="awj-marker"></span><span class="awj-pulse"></span>
+      </div>
+      <p class="awj-error" role="status" hidden></p>`;
+    this.stage = this.querySelector('.awj-stage');
+    this.effects = this.querySelector('.awj-effects');
+    this.picture = imageFor(this.index);
+    this.stage.prepend(this.picture);
+    this.marker = this.querySelector('.awj-marker');
+    this.pulse = this.querySelector('.awj-pulse');
+    this.error = this.querySelector('.awj-error');
+    this.buttons = [...this.querySelectorAll('.awj-control')];
+    this.thumbnails = slides.map((slide, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      const thumbnail = new Image();
+      thumbnail.src = slide.url;
+      thumbnail.alt = '';
+      button.append(thumbnail);
+      button.addEventListener('click', () => this.move(index - this.index));
+      this.querySelector('.awj-thumbnails').append(button);
+      return button;
+    });
+    this.buttons.forEach(button => button.addEventListener('click', () => this.move(Number(button.dataset.step))));
+    this.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      if (!event.repeat) this.move((event.key === 'ArrowRight' ? 1 : -1) * (this.arabic ? -1 : 1));
+    });
+    this.stage.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch' || !event.isPrimary) return;
+      this.gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    });
+    this.stage.addEventListener('pointercancel', () => { this.gesture = null; });
+    this.stage.addEventListener('pointerup', event => {
+      if (this.gesture?.id !== event.pointerId) return;
+      const dx = event.clientX - this.gesture.x;
+      const dy = event.clientY - this.gesture.y;
+      this.gesture = null;
+      if (Math.abs(dx) >= 38 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        this.move((dx < 0 ? 1 : -1) * (this.arabic ? -1 : 1));
+      }
+    });
+    reducedMotion.addEventListener('change', this.onMotionChange);
+    this.sync();
+    this.preload();
+  }
+  disconnectedCallback() {
+    reducedMotion.removeEventListener('change', this.onMotionChange);
+    this.active.forEach(animation => animation.cancel());
+    this.pulseMotion?.cancel();
+  }
+  get arabic() { return (this.closest('[lang]')?.lang || document.documentElement.lang).startsWith('ar'); }
+  onMotionChange = () => {
+    if (!reducedMotion.matches) return;
+    this.active.forEach(animation => animation.finish());
+    this.pulseMotion?.cancel();
+  };
+  label(index) { return slides[index].labels[this.arabic ? 1 : 0]; }
+  position(index) { return `${index * 100 / (slides.length - 1)}%`; }
+  sync() {
+    this.dir = this.arabic ? 'rtl' : 'ltr';
+    this.setAttribute('aria-label', this.arabic ? 'معرض دفتر المحارب' : 'The Warrior’s Journal gallery');
+    this.buttons[0].setAttribute('aria-label', this.arabic ? 'الصورة السابقة' : 'Previous image');
+    this.buttons[1].setAttribute('aria-label', this.arabic ? 'الصورة التالية' : 'Next image');
+    this.buttons[0].textContent = this.arabic ? '→' : '←';
+    this.buttons[1].textContent = this.arabic ? '←' : '→';
+    this.thumbnails.forEach((button, index) => {
+      button.setAttribute('aria-label', this.label(index));
+      button.setAttribute('aria-pressed', String(index === this.index));
+    });
+    const story = this.querySelector('.gallery-story');
+    const side = this.index === 0 ? 'front' : this.index === slides.length - 1 ? 'back' : '';
+    story.hidden = !side;
+    story.dataset.side = side;
+    story.querySelector('p').textContent = storyCopy[side]?.[Number(this.arabic)] ?? '';
+    const join = story.querySelector('a');
+    join.hidden = side !== 'back';
+    join.textContent = this.arabic ? 'قدّم طلب الانضمام' : 'Apply to join';
+    this.picture.alt = this.label(this.index);
+    this.querySelector('.awj-count').textContent = `0${this.index + 1} / 0${slides.length}`;
+    this.querySelector('.awj-caption').textContent = this.label(this.index);
+    this.buttons[0].setAttribute('aria-disabled', String(this.index === 0));
+    this.buttons[1].setAttribute('aria-disabled', String(this.index === slides.length - 1));
+    this.marker.style.left = this.position(this.index);
+  }
+  preload() {
+    [this.index - 1, this.index, this.index + 1].forEach(index => {
+      if (slides[index]) void decode(index).catch(() => {});
+    });
+  }
+  async play(node, frames, duration) {
+    if (reducedMotion.matches || !node.animate) return;
+    const animation = node.animate(frames, { duration, fill: 'forwards' });
+    this.active.push(animation);
+    await animation.finished.catch(() => {});
+  }
+  pulseTo(from, to) {
+    this.pulseMotion?.cancel();
+    if (reducedMotion.matches || !this.pulse.animate) return;
+    this.pulseMotion = this.pulse.animate([
+      { left: this.position(from), opacity: 0 },
+      { left: this.position(from), opacity: .9, offset: .12 },
+      { left: this.position(to), opacity: .9, offset: .83 },
+      { left: this.position(to), opacity: 0 },
+    ], { duration: 310, easing: 'ease-out' });
+  }
+  async move(step) {
+    const from = this.index;
+    const to = from + step;
+    if (this.busy || !step || !slides[to]) return;
+    this.busy = true;
+    this.error.hidden = true;
+    const next = imageFor(to);
+    try {
+      await decode(to);
+      await next.decode();
+    } catch {
+      this.error.textContent = this.arabic ? 'تعذّر تحميل الصورة. جرّب مرة أخرى.' : 'Image could not load. Try again.';
+      this.error.hidden = false;
+      this.busy = false;
+      return;
+    }
+    if (!this.isConnected) { this.busy = false; return; }
+    this.pulseTo(from, to);
+    const pair = Math.min(from, to) === 2 && Math.max(from, to) === 3;
+    this.stage.dataset.transition = reducedMotion.matches ? 'instant' : pair ? 'turn'
+      : ([from, to].some(i => i === 0 || i === 4) ? 'charcoal' : 'fade');
+    try {
+      if (this.stage.dataset.transition === 'turn') await this.turn(next, from, to);
+      if (this.stage.dataset.transition === 'charcoal') await this.fadeThrough(next);
+      if (this.stage.dataset.transition === 'fade') {
+        this.effects.append(next);
+        await this.play(next, [{ opacity: 0, easing: 'ease-in-out' }, { opacity: 1 }], 300);
+      }
+    } finally {
+      this.picture.replaceWith(next);
+      this.picture = next;
+      this.effects.replaceChildren();
+      this.active.forEach(animation => animation.cancel());
+      this.active = [];
+      this.index = to;
+      this.sync();
+      delete this.stage.dataset.transition;
+      this.busy = false;
+      this.preload();
+    }
+  }
+  async fadeThrough(next) {
+    await this.play(this.picture, [{ opacity: 1, easing: 'ease-in' }, { opacity: .16 }], 150);
+    this.effects.append(next);
+    this.picture.hidden = true;
+    await this.play(next, [{ opacity: .16, easing: 'ease-out' }, { opacity: 1 }], 150);
+  }
+  async turn(next, from, to) {
+    if (!CSS.supports('transform-style', 'preserve-3d') || !CSS.supports('backface-visibility', 'hidden')) {
+      this.effects.append(next);
+      await this.play(next, [{ opacity: 0, easing: 'ease-in-out' }, { opacity: 1 }], 300);
+      return;
+    }
+    const forward = to > from;
+    const stationary = imageFor(from);
+    stationary.style.clipPath = forward ? 'inset(0 50% 0 0)' : 'inset(0 0 0 50%)';
+    const leaf = document.createElement('div');
+    leaf.className = `awj-leaf ${forward ? 'forward' : 'backward'}`;
+    const shades = [];
+    for (const [side, index, half] of [
+      ['front', from, forward ? 'right' : 'left'],
+      ['back', to, forward ? 'left' : 'right'],
+    ]) {
+      const face = document.createElement('div');
+      face.className = `awj-face ${side}`;
+      const shade = document.createElement('span');
+      shade.className = 'awj-shade';
+      shades.push(shade);
+      face.append(imageFor(index, half), shade);
+      leaf.append(face);
+    }
+    const spine = imageFor(from);
+    spine.style.clipPath = 'inset(0 47.55% 0 47.55%)';
+    this.effects.append(next, stationary, leaf, spine);
+    await Promise.all([
+      this.play(leaf, [{ transform: 'rotateY(0deg)', easing: 'cubic-bezier(.38,.08,.28,1)' },
+        { transform: `rotateY(${forward ? -180 : 180}deg)` }], 480),
+      this.play(stationary, [{ opacity: 1 }, { opacity: 1, offset: .56 }, { opacity: 0, offset: .92 }, { opacity: 0 }], 480),
+      ...shades.map(shade => this.play(shade, [{ opacity: 0 }, { opacity: .45, offset: .45 }, { opacity: 0 }], 480)),
+    ]);
+  }
+}
+const $ = selector => document.querySelector(selector);
+let ar = localStorage.awLanguage === 'ar';
+document.documentElement.lang = ar ? 'ar' : 'en';
+if (!customElements.get('aw-journal-gallery')) customElements.define('aw-journal-gallery', AWJournalGallery);
+
+function render(){document.querySelector('#orderLink').textContent=ar?'اطلب الدفتر':'Order the Journal';document.documentElement.dir=ar?'rtl':'ltr';document.documentElement.lang=ar?'ar':'en';$('#language').textContent=ar?'English':'العربية';$('h1').textContent=ar?'دفتر المحارب':'The Warrior’s Journal';$('#tag').textContent=ar?'كُن الشخص الذي وعدت نفسك أن تكونه.':'Become the person you promised yourself to be.';$('#price').textContent=ar?'__JOURNAL_PRICE_AR__':'__JOURNAL_PRICE_EN__';$('#delivery').textContent=ar?'الدفع عند الاستلام · التوصيل عبر ZR Express':'Cash on delivery · ZR Express';$('aw-journal-gallery').sync()}
+$('#language').onclick=()=>{ar=!ar;localStorage.awLanguage=ar?'ar':'en';render()};render();
+</script></html>
+
+

@@ -1,0 +1,11 @@
+{
+  "name": "algerian-warriors-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "@vercel/functions": "3.12.2"
+  }
+}
