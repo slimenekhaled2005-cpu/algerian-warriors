@@ -11,6 +11,7 @@ const localTest = !process.env.VERCEL && !!process.env.AW_DB;
 if (!localTest && !process.env.TURSO_AUTH_TOKEN) throw new Error('Missing staging credential');
 const remote = !localTest;
 const db=remote ? stagingDatabase() : new DatabaseSync(process.env.AW_DB || 'staging.sqlite');
+export const database = () => db;
 await initializeAlliance(db);
 await db.exec('CREATE TABLE IF NOT EXISTS join_applications(reference TEXT PRIMARY KEY, request_id TEXT UNIQUE, application TEXT NOT NULL)');
 if(!(await db.prepare('PRAGMA table_info(join_applications)').all()).some(c=>c.name==='submitted_at')) await db.exec('ALTER TABLE join_applications ADD COLUMN submitted_at TEXT');

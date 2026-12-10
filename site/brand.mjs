@@ -23,7 +23,7 @@ export function page(file,path) {
   const template=readFileSync(new URL(file,import.meta.url),'utf8');
   const title=template.match(/<title>(.*?)<\/title>/i)?.[1] || 'Algerian Warriors';
   const meta=identityHead+`<link rel="canonical" href="${origin}${path}"><meta property="og:url" content="${origin}${path}"><meta property="og:title" content="${title}">`;
-  return template.replace('<html ', '<html data-page="'+file.split('.')[0]+'" ').replace('<!--aw-brand-->',brand).replace('<!--aw-identity-->',meta+(path==='/'?'<script type="application/ld+json">'+JSON.stringify(website)+'</script>':''));
+  return template.replace('<!--aw-brand-->',brand).replace('<!--aw-identity-->',meta+(path==='/'?'<script type="application/ld+json">'+JSON.stringify(website)+'</script>':''));
 }
 const types=new Map([['robots.txt','text/plain; charset=utf-8'],['favicon.ico','image/x-icon'],['site.webmanifest','application/manifest+json'],['apple-touch-icon.png','image/png']]);
 for(const size of [16,32,48,96,192,512])types.set(`favicon-${size}x${size}.png`,'image/png');

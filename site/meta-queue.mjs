@@ -11,12 +11,16 @@ export async function initialize(db){
   if(!ready.has(db))ready.set(db,(async()=>{for(const sql of schema)await db.exec(sql);})().catch(err=>{ready.delete(db);throw err;}));
   await ready.get(db);
 }
-export async function cleanup(db){
+export async function hasConsent(db,grant){
+  await initialize(db);
+  return !!await db.prepare('SELECT 1 FROM aw_meta_consent WHERE id=? AND expires>unixepoch()').get(hash(grant));
+}
+export async function cleanup(db,clearLegacy=false){
   await initialize(db);
   await db.exec("DELETE FROM aw_meta_jobs WHERE created<=unixepoch()-86400 OR consent NOT IN (SELECT id FROM aw_meta_consent WHERE expires>unixepoch())");
   await db.exec('DELETE FROM aw_meta_consent WHERE expires<=unixepoch()');
   // Legacy staging ledger has no timestamps. Its event lookup window was one hour.
-  if(await db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='aw_meta_sent'").get())
+  if(clearLegacy && await db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='aw_meta_sent'").get())
     await db.exec('DELETE FROM aw_meta_sent');
 }
 export async function stage(db,key,grant,agent){
@@ -26,8 +30,8 @@ export async function stage(db,key,grant,agent){
     AND NOT EXISTS (SELECT 1 FROM journal_orders WHERE request_id=?) ON CONFLICT(request_id) DO NOTHING`)
     .run(key,agent.slice(0,300),hash(grant),key);
 }
-export async function drain(db,env,id,orderEvent,post){
-  await cleanup(db);
+export async function drain(db,env,id,orderEvent,post,origin){
+  await cleanup(db,env.VERCEL_ENV==='preview');
   if(!env.META_CAPI_ACCESS_TOKEN || !id)return;
   for(let i=0;i<3;i++){
     const job=await db.prepare(`UPDATE aw_meta_jobs SET due=unixepoch()+MIN(3600,30*(1<<MIN(attempts,7))),attempts=attempts+1
@@ -42,8 +46,9 @@ export async function drain(db,env,id,orderEvent,post){
     if(!event)continue;
     const response=await post('https://graph.facebook.com/v25.0/'+id+'/events',{method:'POST',redirect:'error',
       signal:AbortSignal.timeout(3500),headers:{Authorization:'Bearer '+env.META_CAPI_ACCESS_TOKEN,'Content-Type':'application/json'},
-      body:JSON.stringify({test_event_code:env.META_TEST_EVENT_CODE,data:[{...event,event_time:Number(row.ts),action_source:'website',
-        event_source_url:'https://'+env.VERCEL_URL+'/order',user_data:{external_id:[job.consent],client_user_agent:job.agent}}]})});
+      body:JSON.stringify({...env.VERCEL_ENV==='preview' && {test_event_code:env.META_TEST_EVENT_CODE},
+        data:[{...event,event_time:Number(row.ts),action_source:'website',
+          event_source_url:origin+'/order',user_data:{external_id:[job.consent],client_user_agent:job.agent}}]})});
     if(response.ok && (await response.json()).events_received===1)
       await db.prepare('DELETE FROM aw_meta_jobs WHERE request_id=?').run(job.request_id);
   }

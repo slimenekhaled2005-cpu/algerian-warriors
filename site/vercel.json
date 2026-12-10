@@ -16,7 +16,7 @@
       "schedule": "15 3 * * *"
     }
   ],
-  "buildCommand": "mkdir -p public && cp photos/shield.png public/aw-shield.png",
+  "buildCommand": "node --import ./tests/isolate.mjs tests/production-integration.mjs && mkdir -p public && cp photos/shield.png public/aw-shield.png",
   "outputDirectory": "public",
-  "installCommand": ""
+  "installCommand": "npm ci --ignore-scripts"
 }

@@ -4,7 +4,7 @@
   const ar=document.documentElement.lang.startsWith('ar') || localStorage.awLanguage==='ar';
   const label=(en,arabic)=>ar?arabic:en;
   const read=()=>document.cookie.match(/(?:^|;\s*)aw_ads=([^;]+)/)?.[1];
-  const granted=()=>!localStorage.awAdsWithdraw && /^[0-9a-f-]{36}$/.test(read()||'');
+  const granted=()=>!localStorage.awAdsWithdraw && read()==='granted';
   let frame,ready=false,queue=[],request;
   const panel=document.createElement('aside');
   function button(name,fn){const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=fn;panel.append(b);}
