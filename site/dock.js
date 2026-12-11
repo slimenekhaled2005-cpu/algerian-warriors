@@ -7,7 +7,7 @@
     ['/join','Join AW','انضم','M12 4a4 4 0 1 0 .1 0 M4 21q0-8 8-8 M18 13v8 M14 17h8'],
     ['more','More','المزيد','M4 7h16 M4 12h16 M4 17h16']
   ];
-  const groups={philosophy:[['/philosophy/mindset','Warrior mindset','عقلية المحارب'],['/philosophy/mind','The Mind','العقل'],['/philosophy/body','The Body','الجسد'],['/philosophy/spirit','The Spirit','الروح'],['/philosophy/code','The Code','الميثاق']],more:[['/order','Order the Journal','اطلب الدفتر'],['/privacy-ar','الخصوصية بالعربية','الخصوصية بالعربية'],['/privacy-en','Privacy in English','الخصوصية بالإنجليزية']]};
+  const groups={philosophy:[['/philosophy/mindset','Warrior mindset','عقلية المحارب'],['/philosophy/mind','The Mind','العقل'],['/philosophy/body','The Body','الجسد'],['/philosophy/spirit','The Spirit','الروح'],['/philosophy/code','The Code','الميثاق']],more:[['https://study.algerianwarriors.com/','AW STUDY','AW STUDY — الدراسة'],['/order','Order the Journal','اطلب الدفتر'],['/privacy-ar','الخصوصية بالعربية','الخصوصية بالعربية'],['/privacy-en','Privacy in English','الخصوصية بالإنجليزية']]};
   const dock=document.createElement('nav');
   dock.className='aw-dock';
   document.body.append(dock);

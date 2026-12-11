@@ -17,6 +17,82 @@ document.addEventListener("keydown", (event) => {
 });
 const ar = () => root.lang === "ar";
 const translate = (en, arabic) => (ar() ? arabic : en);
+const search = document.querySelector(".site-search");
+const query = document.querySelector("#site-query");
+const results = document.querySelector("#site-results");
+const searchPages = search ? [
+  ...Array.from(nav.querySelectorAll("a"), (link) => ({
+    href: link.getAttribute("href"),
+    title: link.querySelector('[lang="en"]').textContent,
+    arabic: link.querySelector('[lang="ar"]').textContent,
+  })),
+  {href: "#club", title: "University Club", arabic: "النادي الجامعي", keywords: "student clubs نوادي طلبة"},
+  {href: "/journal", title: "The Warrior’s Journal", arabic: "دفتر المحارب", keywords: "notebook دفتر"},
+] : [];
+const studyResult = searchPages.find((page) => page.href === "https://study.algerianwarriors.com/");
+if (studyResult) {
+  studyResult.keywords = "AW Study Algebra Education University دراسة تعليم جبر";
+  studyResult.bilingual = true;
+}
+
+function searchWords(value) {
+  return value.normalize("NFKC").toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا").match(/[\p{L}\p{N}]+/gu) ?? [];
+}
+
+function renderSearch() {
+  const words = searchWords(query.value);
+  const list = results.querySelector("ul");
+  list.replaceChildren();
+  results.hidden = !words.length;
+  const matches = words.length ? searchPages.filter((page) => {
+    const terms = searchWords(`${page.title} ${page.arabic} ${page.keywords ?? ""}`);
+    return words.every((word) => terms.some((term) => term.startsWith(word)));
+  }) : [];
+  for (const page of matches) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = page.href;
+    if (page.bilingual) {
+      const english = document.createElement("bdi");
+      english.lang = "en";
+      english.textContent = page.title;
+      const arabic = document.createElement("bdi");
+      arabic.lang = "ar";
+      arabic.textContent = page.arabic;
+      link.append(english, " — ", arabic);
+    } else {
+      link.textContent = translate(page.title, page.arabic);
+    }
+    item.append(link);
+    list.append(item);
+  }
+  results.querySelector("p").hidden = Boolean(matches.length);
+  document.querySelector("#site-search-status").textContent = words.length
+    ? translate(`Search results: ${matches.length}`, `نتائج البحث: ${matches.length}`) : "";
+}
+
+if (search) {
+  search.hidden = false;
+  query.addEventListener("input", renderSearch);
+  query.addEventListener("focus", renderSearch);
+  search.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !results.hidden) {
+      query.focus();
+      results.hidden = true;
+    }
+    if (event.target === query && event.key === "Enter" && !results.hidden) {
+      results.querySelector("a")?.click();
+    }
+  });
+  search.addEventListener("focusout", (event) => {
+    if (!search.contains(event.relatedTarget)) results.hidden = true;
+  });
+  results.addEventListener("click", (event) => {
+    if (event.target.closest("a")) results.hidden = true;
+  });
+}
+
 function localize() {
   if (!activity) {
     document.title = translate("About Algerian Warriors", "عن مبادرة Algerian Warriors");
@@ -29,6 +105,10 @@ function localize() {
   );
   document.querySelector(".photo").alt = translate("The Warrior’s Journal", "دفتر المحارب");
   renderActivities();
+  if (search) {
+    query.placeholder = translate("Search AW", "ابحث في AW");
+    if (!results.hidden) renderSearch();
+  }
 }
 document.querySelector("#language").addEventListener("click", () => {
   root.lang = ar() ? "en" : "ar";
