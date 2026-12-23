@@ -81,6 +81,12 @@ export default async function handler(req,res){
    res.setHeader('Content-Type',req.url.endsWith('.png')?'image/png':'image/webp');
    return res.end(readFileSync(new URL('.'+req.url,import.meta.url)));
  }
+ // Unknown document routes get branded HTML; API, file and non-GET responses keep their existing JSON semantics.
+ if(['GET','HEAD'].includes(req.method) && req.url.startsWith('/') &&
+    req.url!=='/api' && !req.url.startsWith('/api/') && !/\.[^/]+$/.test(req.url)){
+   res.writeHead(404,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex, follow'});
+   return res.end(req.method==='HEAD'?undefined:page('404.html','/404'));
+ }
  if(req.method!=='POST'||!['/api/join','/api/orders','/api/alliance'].includes(req.url))return reply(404,{});
  if(!req.headers['content-type']?.startsWith('application/json'))return reply(415,{});
  const ip=req.socket.remoteAddress,n=rates.get(ip)||0;rates.set(ip,n+1);if(n>=40)return reply(429,{});

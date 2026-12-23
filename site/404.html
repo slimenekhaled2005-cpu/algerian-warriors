@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#131314">
+  <title>Page not found · Algerian Warriors</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/aw.css">
+  <script defer src="/dock.js"></script>
+</head>
+<body class="aw-trust-page">
+  <header class="aw-trust-header"><!--aw-brand--><button type="button" id="language">العربية</button></header>
+  <main id="main">
+    <p class="aw-error-code" aria-hidden="true">404</p>
+    <h1><span data-en-only lang="en">Page not found</span><span data-ar-only lang="ar">الصفحة غير موجودة</span></h1>
+    <p class="aw-trust-lead"><span data-en-only lang="en">The page you’re looking for may have moved or no longer exists.</span><span data-ar-only lang="ar">ربما نُقلت الصفحة التي تبحث عنها أو لم تعد موجودة.</span></p>
+    <div class="aw-trust-actions">
+      <a class="aw-trust-action" href="/"><span data-en-only lang="en">Return home</span><span data-ar-only lang="ar">العودة إلى الرئيسية</span></a>
+      <a class="aw-trust-policy" href="/journal"><span data-en-only lang="en">View the Journal</span><span data-ar-only lang="ar">اكتشف دفتر المحارب</span></a>
+    </div>
+  </main>
+  <script>
+    const root=document.documentElement, language=document.getElementById('language');
+    let ar=false;try{ar=localStorage.awLanguage==='ar'}catch{}
+    function render(){
+      root.lang=ar?'ar':'en';root.dir=ar?'rtl':'ltr';
+      document.title=ar?'الصفحة غير موجودة · Algerian Warriors':'Page not found · Algerian Warriors';
+      language.textContent=ar?'English':'العربية';
+    }
+    language.addEventListener('click',()=>{ar=!ar;try{localStorage.awLanguage=ar?'ar':'en'}catch{}render()});render();
+  </script>
+</body>
+</html>

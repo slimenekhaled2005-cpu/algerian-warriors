@@ -208,3 +208,5 @@ body.aw-trust-page{background:#141415;color:#f1ede7;font:16px/1.7 system-ui,sans
 .aw-trust-page .aw-trust-lead{color:#bfc2c6}
 .aw-trust-page section{border-block-start:1px solid #49494d;padding-block:18px;margin-block:10px}
 .aw-trust-page a{color:inherit}
+
+.aw-trust-page .aw-error-code{font:700 clamp(3rem,15vw,6rem)/1 Georgia,serif;color:#a6192e;margin-block:15px}
