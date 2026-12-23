@@ -8,18 +8,26 @@
   let frame,ready=false,queue=[],request;
   const panel=document.createElement('aside');
   function button(name,fn){const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=fn;panel.append(b);}
-  function stop(){request?.abort();frame?.remove();frame=null;ready=false;queue=[];}
+  const pending=new Set();
+  function stop(){request?.abort();frame?.remove();frame=null;ready=false;queue=[];pending.clear();}
+  // Only the current, opaque-origin sandbox may acknowledge queued events.
+  addEventListener('message',({source,origin,data})=>{
+    if(!frame||source!==frame.contentWindow||origin!=='null'||!granted())return;
+    if(data?.awMeta==='ready'){if(!ready){ready=true;queue.splice(0).forEach(fn=>fn());}}
+    else if(data?.awMeta==='accepted'&&pending.has(data.id)){
+      pending.delete(data.id);sessionStorage.setItem('awMeta:'+data.id,'1');
+    }else if(data?.awMeta==='unavailable'){pending.clear();queue=[];}
+  });
   function emit(name,id,params={}) {
-    if(!granted() || !frame)return;
-    const seen='awMeta:'+id;
-    if(sessionStorage.getItem(seen))return;
-    const deliver=()=>{if(!granted() || !frame)return;frame.contentWindow.postMessage({name,id,params},'*');sessionStorage.setItem(seen,'1');};
+    if(!granted()||!frame||pending.has(id)||sessionStorage.getItem('awMeta:'+id))return;
+    pending.add(id);
+    const deliver=()=>{if(!granted()||!frame||!pending.has(id))return;frame.contentWindow.postMessage({name,id,params},'*');};
     if(ready)deliver();else queue.push(deliver);
   }
   function start(){
     if(frame || !pages.includes(location.pathname) || !granted())return;
     frame=document.createElement('iframe');frame.hidden=true;frame.setAttribute('sandbox','allow-scripts');
-    frame.referrerPolicy='no-referrer';frame.onload=()=>{ready=true;queue.splice(0).forEach(fn=>fn());};
+    frame.referrerPolicy='no-referrer';
     frame.src='/aw-meta/frame';document.body.append(frame);
     const visit=history.state?.awVisit||crypto.randomUUID();
     history.replaceState({...history.state,awVisit:visit},'');

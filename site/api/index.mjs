@@ -1,8 +1,7 @@
 import {readFileSync} from 'node:fs';
-import {waitUntil} from '@vercel/functions';
-import existingHandler, {database} from '../server.mjs';
+import existingHandler from '../server.mjs';
 import {catalog} from '../journal-orders.mjs';
-import {withMeta} from '../meta-tracking.mjs';
+import {stagingDatabase} from '../staging-database.mjs';
 
 const assets = new Map([
   ['/', ['home.html','text/html']],
@@ -10,7 +9,7 @@ const assets = new Map([
   ['/home.css', ['home.css','text/css']],
   ['/home.js', ['home.js','text/javascript']]
 ]);
-export async function storefront(req,res) {
+export default async function handler(req,res) {
   const path = req.url.split('?')[0];
   if (!assets.has(path) || !['GET','HEAD'].includes(req.method)) return existingHandler(req,res);
   const [name,type] = assets.get(path);
@@ -21,7 +20,7 @@ export async function storefront(req,res) {
   if (path === '/') {
     let en = 'See current price', ar = 'اطّلع على السعر الحالي', stockEn = 'Check availability', stockAr = 'تحقّق من التوفر';
     try {
-      const offer = await catalog(database());
+      const offer = await catalog(stagingDatabase());
       const active = offer.promotionalRemaining > 0;
       const price = (offer.unitPrice - (active ? offer.discountPerUnit : 0)).toLocaleString('en-US');
       en = price+' DZD'+(active?' · 30% off the first 30 journals':'');
@@ -35,4 +34,3 @@ export async function storefront(req,res) {
   }
   res.end(body);
 }
-export default withMeta(storefront,database,process.env,fetch,waitUntil);

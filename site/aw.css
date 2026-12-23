@@ -20,3 +20,170 @@ header .aw-brand:focus-visible { outline:2px solid currentColor; outline-offset:
 .aw-privacy-brand { padding-block:8px 16px; border-bottom:1px solid #444; }
 .destination header,body:has(#order-privacy) header { flex-wrap:wrap; gap:8px; }
 @media(max-width:600px){header .aw-brand { gap:5px; } .destination header button{padding:6px 10px;}}
+
+/* AW-UX-003 RC01 — incremental, mobile-first design layer. */
+:root{
+ --aw-obsidian:#0B0C0E;--aw-arctic:#F1F1F1;--aw-titanium:#80848B;--aw-crimson:#C51F32;--aw-glacier:#7CAFC2;
+ --aw-panel:#15171A;--aw-border:#343A40;--aw-muted:#B9BEC5;--aw-ease:cubic-bezier(.2,.8,.2,1);
+ --aw-radius:12px; color-scheme:dark;
+}
+html{background:var(--aw-obsidian);accent-color:var(--aw-glacier)}
+::selection{background:var(--aw-glacier);color:var(--aw-obsidian)}
+html body{color:var(--aw-arctic);background-color:var(--aw-obsidian)}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--aw-glacier)!important;outline-offset:3px}
+:where(button,a,input,select,textarea){-webkit-tap-highlight-color:rgba(124,175,194,.18)}
+button:not(:disabled),a[href],summary{transition:background-color 180ms var(--aw-ease),border-color 180ms var(--aw-ease),color 180ms var(--aw-ease),box-shadow 180ms var(--aw-ease)}
+button:not(:disabled):active,a[href]:active{opacity:.83}
+html .aw-dock{background:rgba(17,20,23,.96);border:1px solid #414951;border-radius:20px;padding:5px;box-shadow:0 9px 30px #0009;gap:2px;backdrop-filter:blur(16px)}
+html .aw-dock>a,html .aw-dock>button{border-radius:13px;min-height:50px}
+html .aw-dock .current{background:#213039;color:#B4D5E0}
+html .aw-dock .current:after{background:var(--aw-glacier);height:2px;width:17px}
+html .aw-dock .aw-menu{background:#181D22;border-color:#45545E;border-radius:14px}
+html .aw-dock .aw-menu a{min-height:44px;padding:13px 14px;border-radius:8px}
+html .aw-dock .aw-menu [aria-current]{border-inline-start-color:var(--aw-glacier)}
+html .aw-dock button[aria-expanded=true]{color:var(--aw-glacier);background:#233039}
+@media(hover:hover) and (pointer:fine){
+ html .aw-dock>a:hover,html .aw-dock>button:hover,html .aw-dock .aw-menu a:hover{background:#293841;color:#C1DFE9}
+}
+@media(max-width:650px){
+ html .aw-dock{width:min(calc(100% - 16px),574px);font-size:clamp(10px,2.7vw,12px)}
+ html .aw-dock svg{width:20px;height:20px}
+ html .aw-dock>button,html .aw-dock>a{min-height:50px}
+ html body input:not([type=checkbox],[type=radio]),html body select,html body textarea{font-size:16px;min-height:44px}
+ html body button:not(.aw-dock button):not(:disabled){min-height:44px}
+ html body img{max-width:100%}
+ html body header{min-width:0}
+ html body header .aw-brand{min-width:0}
+ html body header .aw-brand span{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ html body *,html body *::before,html body *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+html body.alliance{background:var(--aw-obsidian);color:var(--aw-arctic)}
+html body.alliance main>.alliance-hero{background:radial-gradient(ellipse at 90% 0%,#263B46,transparent 58%),linear-gradient(135deg,#1C2229,#0B0C0E)}
+html body.alliance small{color:#B4D5E0}
+html body.alliance :is(details,.entry){border-color:var(--aw-border);border-radius:12px;background:var(--aw-panel)}
+html body.alliance form button,html body.alliance .actions a:first-child{border-radius:9px}
+html[data-page=order] body fieldset,html[data-page=order] body aside{border-color:#414B53;border-radius:12px;background:#14191D}
+html[data-page=order] body .card{border-color:#4C5359;border-radius:10px}
+html[data-page=order] body .card:has(:checked){border-color:var(--aw-glacier);background:#20313A}
+html[data-page=order] body .card input{accent-color:var(--aw-glacier)}
+html[data-page=order] form .location-control input:focus,html[data-page=order] .expanded .location-control input{border-color:var(--aw-glacier)}
+html[data-page=order] .location-panel li[aria-selected=true]{box-shadow:inset 0 -2px var(--aw-glacier);background:#243741}
+html[data-page=order] body .total{border-color:#597782}
+html[data-page=order] body #send:not(:disabled){background:var(--aw-crimson);color:white;border:1px solid var(--aw-crimson);border-radius:9px;min-height:48px}
+html body #orderLink{border-radius:9px}
+html body #price{color:var(--aw-arctic)}
+html body .aw-brand:focus-visible{outline-color:var(--aw-glacier)!important}
+@media(max-width:650px){html[data-page=order] body fieldset,html[data-page=order] body aside{padding:14px;margin-block:18px}html[data-page=order] body #send{min-height:48px}}
+
+/* AW-UX-003 RC02 — Signature Experience. */
+:root{--aw-surface-raised:#1B2228;--aw-glacier-soft:#B4D5E0;--aw-hairline:rgba(124,175,194,.20)}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root){animation:aw-page-out 120ms ease both}
+ ::view-transition-new(root){animation:aw-page-in 210ms var(--aw-ease) both}
+ @keyframes aw-page-out{to{opacity:.88}}
+ @keyframes aw-page-in{from{opacity:.88;transform:translateY(3px)}to{opacity:1;transform:none}}
+ html .aw-dock .aw-menu{animation:aw-menu-in 190ms var(--aw-ease) both;transform-origin:bottom center}
+ @keyframes aw-menu-in{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+ html .aw-dock :is(a,button){transition:background-color 160ms var(--aw-ease),color 160ms var(--aw-ease),transform 150ms var(--aw-ease)}
+ html .aw-dock :is(a,button):active{transform:scale(.95)}
+}
+html .aw-dock{isolation:isolate;gap:3px;border-color:#4B5B65}
+html .aw-dock .aw-menu{padding:8px;max-height:min(55dvh,440px);overscroll-behavior:contain;box-shadow:0 12px 40px #000a}
+html .aw-dock .aw-menu .aw-menu-label{padding:8px 13px 10px;color:var(--aw-glacier-soft);font-size:11px;letter-spacing:.12em;font-weight:700;text-align:start;border-bottom:1px solid var(--aw-hairline);margin-bottom:5px}
+html .aw-dock .aw-menu a{border-bottom:1px solid #ffffff08}
+html .aw-dock .aw-menu a:last-child{border-bottom:0}
+html .aw-dock .aw-menu a:focus-visible{background:#263640}
+html .aw-dock .current svg{stroke-width:1.9}
+html .aw-dock .current span{font-weight:700}
+@media(max-width:650px){
+ html .aw-dock{width:min(calc(100% - 12px),574px);padding:4px;gap:2px}
+ html .aw-dock>a,html .aw-dock>button{min-height:52px}
+ html .aw-dock .aw-menu{max-height:min(58dvh,440px)}
+ html .aw-dock .aw-menu a{min-height:48px;display:flex;align-items:center}
+ html body :is(input,select,textarea){scroll-margin-block:24px 100px}
+}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+
+html body .aw-dock .aw-menu a[aria-current=page]{background:#22333C;color:var(--aw-glacier-soft)}
+html body.alliance .actions a,html body.alliance form button{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+html body #orderLink{min-height:48px;align-content:center}
+
+/* AW-UX-003 RC03 — Luxury Shopping & Conversion; presentation only. */
+html.aw-rc03-journal body main{align-items:start;gap:clamp(20px,4vw,56px)}
+html.aw-rc03-journal body main>section:first-of-type{min-width:0;padding:clamp(18px,3vw,30px);border:1px solid #3E4B54;border-radius:16px;background:linear-gradient(145deg,#1B242B,#121619)}
+html.aw-rc03-journal body main>section:first-of-type>small{color:var(--aw-glacier);font-weight:700;letter-spacing:.12em}
+html.aw-rc03-journal body h1{font-size:clamp(34px,5vw,66px);overflow-wrap:anywhere}
+html.aw-rc03-journal body #tag{color:#C8D0D5;line-height:1.6}
+html.aw-rc03-journal body #price{display:block;font-size:clamp(22px,3vw,31px);font-weight:750;font-variant-numeric:tabular-nums;line-height:1.3;overflow-wrap:anywhere;margin:12px 0}
+html.aw-rc03-journal body #delivery{color:var(--aw-muted);font-size:.9rem}
+html.aw-rc03-journal body #orderLink{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:12px 18px;background:var(--aw-crimson);color:#fff;font-weight:700;border-radius:10px;letter-spacing:.015em}
+html.aw-rc03-journal body #orderLink:hover{background:#D22B3F}
+.aw-rc03-journal .awj-stage{border:1px solid #46535D;border-radius:14px}
+.aw-rc03-journal .awj-thumbnails{gap:8px}
+.aw-rc03-journal .awj-thumbnails button{min-width:0;min-height:44px;border:1px solid #48535D;border-radius:8px;overflow:hidden;background:#13171A}
+.aw-rc03-journal .awj-thumbnails button[aria-pressed=true]{border:2px solid var(--aw-glacier)}
+.aw-rc03-journal .awj-control{border-color:#52606A;border-radius:10px}
+.aw-rc03-journal .awj-control:hover:not([aria-disabled=true]){border-color:var(--aw-glacier)}
+.aw-rc03-journal .awj-count{color:var(--aw-glacier-soft)}
+.aw-rc03-journal .awj-marker{background:var(--aw-glacier)}
+.aw-rc03-journal .awj-pulse{background:var(--aw-glacier);box-shadow:0 0 8px #7CAFC288}
+.aw-rc03-journal .gallery-story{border-inline-start-color:var(--aw-glacier)}
+.aw-shop-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+.aw-shop-actions button,.aw-shop-zoom button{min-height:44px;padding:9px 13px;border-radius:9px;border:1px solid #597782;background:#1B2A32;color:#C1DFE9;font:inherit;cursor:pointer}
+.aw-shop-actions small{color:var(--aw-muted);font-size:.78rem}
+.aw-shop-detail{grid-column:1/-1;border-top:1px solid #39434B;padding:26px 0 6px}
+.aw-shop-detail h2{font:clamp(26px,4vw,40px)/1.16 Georgia,serif;margin:8px 0 18px}
+.aw-shop-kicker{color:var(--aw-glacier);font-size:.72rem;font-weight:700;letter-spacing:.14em}
+.aw-shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.aw-shop-grid article{background:#151B20;border:1px solid #38464F;border-radius:12px;padding:18px;min-width:0}
+.aw-shop-grid h3{font-size:1rem;margin:0 0 7px}.aw-shop-grid p{color:#C0C6CC;font-size:.88rem;margin:0;line-height:1.6}
+.aw-shop-trust{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.aw-shop-trust span{padding:7px 10px;border:1px solid #435760;border-radius:7px;font-size:.76rem;color:var(--aw-glacier-soft);background:#17232A}
+.aw-shop-note{color:#BFC6CC;font-size:.83rem;line-height:1.6;margin:10px 0}
+.aw-shop-faq{display:grid;gap:8px;margin-top:14px}
+.aw-shop-faq details{border:1px solid #3D4851;background:#151A1F;border-radius:10px;padding:0 14px}
+.aw-shop-faq summary{min-height:48px;padding:13px 0;cursor:pointer;font-weight:650;color:#E7EDF0}
+.aw-shop-faq p{margin:0 0 15px;color:#C0C6CC;font-size:.9rem;line-height:1.65}
+.aw-shop-zoom{color:var(--aw-arctic);background:#101417;border:1px solid #576B78;border-radius:14px;width:min(96vw,1100px);max-height:92dvh;padding:12px;box-shadow:0 16px 70px #000b}
+.aw-shop-zoom::backdrop{background:rgba(0,0,0,.86)}
+.aw-shop-zoom-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.aw-shop-zoom-head strong{font-size:.9rem;overflow-wrap:anywhere}
+.aw-shop-zoom-image{overflow:auto;max-height:75dvh;background:#0B0C0E;overscroll-behavior:contain}
+.aw-shop-zoom-image img{display:block;width:100%;height:auto;max-width:none!important;object-fit:contain}
+.aw-shop-zoom-image[data-expanded=true] img{width:180%}
+.aw-shop-zoom-controls{display:flex;gap:6px;flex-wrap:wrap}
+.aw-rc03-order .aw-order-intro{border:1px solid #40515C;background:#172229;border-radius:12px;padding:14px 16px;margin:12px 0 22px}
+.aw-rc03-order .aw-order-intro strong{color:var(--aw-glacier-soft);display:block}
+.aw-rc03-order .aw-order-intro p{font-size:.88rem;color:#C0C6CC;margin:6px 0}
+.aw-rc03-order .aw-order-steps{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:12px 0 0}
+.aw-rc03-order .aw-order-steps a{display:inline-flex;align-items:center;min-height:44px;padding:7px 10px;font-size:.79rem;text-decoration:none;border:1px solid #445965;border-radius:8px;color:#D1E8EF}
+.aw-rc03-order body #checkout fieldset,.aw-rc03-order body #checkout aside{background:#141A1F;border-color:#42505A;border-radius:12px;scroll-margin-block:16px 24px}
+.aw-rc03-order body #checkout legend{color:var(--aw-glacier-soft);padding-inline:6px}
+.aw-rc03-order body #checkout .money{gap:10px;align-items:baseline}
+.aw-rc03-order body #checkout .money span:first-child{font-size:.9rem;min-width:0}
+.aw-rc03-order body #checkout .money span:last-child{font-variant-numeric:tabular-nums;text-align:end;flex-shrink:0}
+.aw-rc03-order body #checkout .total{padding:14px 0 5px;border-color:#668C9D}
+.aw-rc03-order body #checkout #total{color:var(--aw-glacier-soft);font-size:clamp(18px,4.8vw,25px)}
+.aw-rc03-order body #checkout #send:not(:disabled){background:var(--aw-crimson);color:white;border-color:var(--aw-crimson);min-height:50px;border-radius:10px}
+.aw-rc03-order body #checkout #send:disabled{opacity:.7}
+.aw-rc03-order body #status:not(:empty){border:1px solid #597782;border-radius:10px;background:#172229;padding:14px;overflow-wrap:anywhere}
+@media(max-width:740px){html.aw-rc03-journal body main{padding:18px 14px;gap:16px}html.aw-rc03-journal body main>section:first-of-type{padding:18px}.aw-shop-grid{grid-template-columns:1fr}.aw-shop-grid article{padding:15px}.aw-shop-detail{padding-top:20px}.aw-shop-zoom{padding:8px}.aw-shop-zoom-image{max-height:68dvh}}
+
+/* RC03.1 — dynamic animated offer, no pricing engine changes. */
+html.aw-rc03-journal body #price:has(.aw-price-now){display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px;line-height:1.25;font-weight:650}
+.aw-price-now{font-size:clamp(25px,3.2vw,38px);font-weight:750;white-space:nowrap;color:var(--aw-arctic);font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+.aw-price-original{font-size:clamp(17px,2vw,25px);font-weight:500;color:#ADB1B6;text-decoration-thickness:1.5px;white-space:nowrap;unicode-bidi:isolate}
+.aw-price-discount{font:700 clamp(14px,1.6vw,19px)/1.2 system-ui,sans-serif;background:#102D20;color:#49D48A;padding:6px 12px;border-radius:999px;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+@media(prefers-reduced-motion:no-preference){
+ .aw-price-animated .aw-price-now{animation:aw-offer-reveal 360ms var(--aw-ease) both}
+ .aw-price-animated .aw-price-original{animation:aw-offer-reveal 340ms 90ms var(--aw-ease) both}
+ .aw-price-animated .aw-price-discount{animation:aw-offer-pop 420ms 180ms cubic-bezier(.2,.8,.2,1) both}
+ @keyframes aw-offer-reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+ @keyframes aw-offer-pop{0%{opacity:0;transform:scale(.82)}65%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+}
+@media(max-width:400px){html.aw-rc03-journal body #price:has(.aw-price-now){gap:8px}.aw-price-now{font-size:27px}.aw-price-original{font-size:18px}.aw-price-discount{font-size:14px;padding:5px 9px}}

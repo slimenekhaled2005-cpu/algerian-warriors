@@ -95,14 +95,9 @@ form.onsubmit = async event => {
     const slot = 'awPendingOrder:'+Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
     const key = sessionStorage.getItem(slot) || crypto.randomUUID();
     sessionStorage.setItem(slot,key);
-    const response = await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json','X-AW-Order-Key':key},body:JSON.stringify({...data,key})});
+    const response = await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,key})});
     const result=await response.json();
-    if (response.ok && result.reference) {
-      receipt=result;
-      sessionStorage.removeItem(slot);
-      const {quantity,subtotal,discount,total}=result;
-      window.dispatchEvent(new CustomEvent('aw:recorded',{detail:{key,quantity,subtotal,discount,total}}));
-    }
+    if (response.ok && result.reference) { receipt=result; sessionStorage.removeItem(slot); }
     else if (result.error==='availability_changed') { message='stock'; await refresh(); }
     else message=response.status===422 ? 'invalid' : 'retry';
   } catch { message='retry'; }

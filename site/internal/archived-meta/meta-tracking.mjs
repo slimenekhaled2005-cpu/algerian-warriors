@@ -31,7 +31,7 @@ export function dataset(env) {
   const target = releaseTarget(env);
   if (env.META_TRACKING_ENABLED !== 'true' || !env.META_CAPI_ACCESS_TOKEN?.trim()) return null;
   if (target === 'production') return id === productionPixel && !env.META_TEST_EVENT_CODE ? id : null;
-  if (target === 'preview') return id === previewPixel && env.META_TEST_EVENT_CODE === 'TEST26467' ? id : null;
+  if (target === 'preview') return id === previewPixel && /^TEST\d+$/.test(env.META_TEST_EVENT_CODE || '') ? id : null;
   return null;
 }
 function send(res,code,type,body='') {

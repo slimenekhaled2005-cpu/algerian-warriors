@@ -1,7 +1,15 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/community",
+      "destination": "/aw-community.html"
+    },
+    {
+      "source": "/university-club",
+      "destination": "/aw-university-club.html"
+    },
+    {
+      "source": "/((?!sitemap\\.xml$|robots\\.txt$|aw-community\\.html$|aw-university-club\\.html$|community$|university-club$).*)",
       "destination": "/api/index"
     }
   ],
@@ -16,7 +24,62 @@
       "schedule": "15 3 * * *"
     }
   ],
-  "buildCommand": "mkdir -p public && cp photos/shield.png public/aw-shield.png",
+  "buildCommand": "mkdir -p public && cp photos/shield.png public/aw-shield.png && cp identity/sitemap.xml public/sitemap.xml && cp identity/robots.txt public/robots.txt && cp identity/aw-community.html public/aw-community.html && cp identity/aw-university-club.html public/aw-university-club.html",
   "outputDirectory": "public",
-  "installCommand": "npm ci --ignore-scripts"
+  "installCommand": "",
+  "redirects": [
+    {
+      "source": "/body",
+      "destination": "/philosophy/body",
+      "permanent": true
+    },
+    {
+      "source": "/mind",
+      "destination": "/philosophy/mind",
+      "permanent": true
+    },
+    {
+      "source": "/spirit",
+      "destination": "/philosophy/spirit",
+      "permanent": true
+    },
+    {
+      "source": "/code",
+      "destination": "/philosophy/code",
+      "permanent": true
+    },
+    {
+      "source": "/study",
+      "destination": "https://study.algerianwarriors.com/study",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/order",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'"
+        }
+      ]
+    }
+  ]
 }
