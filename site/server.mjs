@@ -44,7 +44,7 @@ export default async function handler(req,res){
  if(req.method === 'GET' && req.url === '/api/alliance/directory') return reply(200,await directory(db));
  if(req.method==='GET' && req.url==='/api/journal/catalog') return reply(200,await catalog(db));
  if(serveIdentity(req,res))return;
- const pages={'/':'home.html','/join':'join.html','/journal':'journal.html','/order':'order.html','/alliance':'alliance.html','/privacy-en':'privacy-en.html','/privacy-ar':'privacy-ar.html'};
+ const pages={'/':'home.html','/join':'join.html','/journal':'journal.html','/order':'order.html','/alliance':'alliance.html','/privacy-en':'privacy-en.html','/privacy-ar':'privacy-ar.html','/delivery-policy':'delivery-policy.html'};
  const template=Object.hasOwn(pages,req.url)?pages[req.url]:/^\/philosophy\/(mindset|mind|body|spirit|code)$/.test(req.url)?'philosophy.html':null;
  if(['GET','HEAD'].includes(req.method) && template){
    res.setHeader('Content-Type','text/html; charset=utf-8');

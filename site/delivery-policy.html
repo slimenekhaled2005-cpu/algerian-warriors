@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Delivery and returns policy · Algerian Warriors</title>
+  <!--aw-identity-->
+  <link rel="stylesheet" href="/aw.css">
+  <script defer src="/dock.js"></script>
+</head>
+<body class="aw-trust-page">
+  <header class="aw-trust-header"><!--aw-brand--><button type="button" id="language">العربية</button></header>
+  <main id="main">
+    <div data-en-only lang="en">
+      <h1>Delivery and returns policy</h1>
+      <p class="aw-trust-lead">The Warrior’s Journal · Algeria</p>
+      <section>
+        <h2>After you place an order</h2>
+        <p>We contact you by phone or WhatsApp to confirm your order. Delivery time starts after confirmation.</p>
+      </section>
+      <section>
+        <h2>Delivery and payment</h2>
+        <p>Delivery takes 2–3 days after order confirmation, through ZR Express. Payment is made on delivery. The delivery fee is shown at checkout based on your destination and the available delivery method.</p>
+      </section>
+      <section>
+        <h2>Exchange and returns</h2>
+        <p>If the journal is defective, damaged on delivery, or does not match your order, contact us and return it in its original packaging within four working days of delivery, stating the reason. The statutory right to return a product after a missed delivery deadline also applies.</p>
+        <p>We cover return shipping in cases required by law, including a defective or incorrect product or a missed delivery deadline. If a return is accepted for another reason, the customer covers shipping unless the law provides otherwise.</p>
+        <p>Depending on the applicable case, we will remedy the issue through a conforming delivery, replacement, repair, or cancellation and refund. When a refund is due, it is made within 15 days of our receipt of the returned product. Your other statutory rights remain unaffected.</p>
+      </section>
+      <section>
+        <h2>Contact us</h2>
+        <p>For a delivery or return enquiry, contact us using the number below.</p>
+      </section>
+    </div>
+    <div data-ar-only lang="ar">
+      <h1>سياسة التوصيل والاستبدال والاسترجاع</h1>
+      <p class="aw-trust-lead">دفتر المحارب · الجزائر</p>
+      <section>
+        <h2>ماذا يحدث بعد الطلب؟</h2>
+        <p>نتواصل معك عبر الهاتف أو واتساب لتأكيد طلبك. تبدأ مدة التوصيل بعد التأكيد.</p>
+      </section>
+      <section>
+        <h2>التوصيل والدفع</h2>
+        <p>يتم التوصيل خلال يومين إلى ثلاثة أيام من تأكيد الطلب عبر ZR Express، والدفع عند الاستلام. تظهر رسوم التوصيل في صفحة الطلب وفق وجهتك وطريقة التوصيل المتاحة.</p>
+      </section>
+      <section>
+        <h2>الاستبدال والاسترجاع</h2>
+        <p>إذا كان الدفتر معيبًا أو تالفًا عند الاستلام أو غير مطابق لطلبك، تواصل معنا وأعده في غلافه الأصلي خلال أربعة أيام عمل من تاريخ الاستلام، مع توضيح سبب الإرجاع. ويظل حق الاسترجاع القانوني قائمًا عند عدم احترام آجال التوصيل.</p>
+        <p>نتحمل رسوم الإرجاع في الحالات التي يلزمنا بها القانون، ومنها المنتج المعيب أو غير المطابق وعدم احترام آجال التوصيل. وإذا قُبل الإرجاع لسبب آخر، يتحمل الزبون رسوم الشحن ما لم ينص القانون على خلاف ذلك.</p>
+        <p>نعالج المشكلة بحسب الحالة بتوصيل منتج مطابق أو استبداله أو إصلاحه أو إلغاء الطلب ورد المبلغ المدفوع. وعند استحقاق رد المبلغ، يتم ذلك خلال 15 يومًا من استلامنا المنتج المرتجع. وتبقى سائر حقوقك القانونية محفوظة.</p>
+      </section>
+      <section>
+        <h2>تواصل معنا</h2>
+        <p>للاستفسار عن التوصيل أو الاسترجاع، تواصل معنا عبر الرقم أدناه.</p>
+      </section>
+    </div>
+    <div class="aw-trust-actions">
+      <a class="aw-trust-action" href="https://wa.me/213780585353" target="_blank" rel="noopener noreferrer"><span data-en-only lang="en">Contact us on WhatsApp</span><span data-ar-only lang="ar">تواصل معنا عبر واتساب</span></a>
+      <a href="tel:+213780585353"><bdi dir="ltr">+213 780 58 53 53</bdi></a>
+    </div>
+    <div class="aw-trust-actions">
+      <a class="aw-trust-policy" href="/journal"><span data-en-only lang="en">Back to the Journal</span><span data-ar-only lang="ar">العودة إلى الدفتر</span></a>
+      <a class="aw-trust-policy" href="/order"><span data-en-only lang="en">Order the Journal</span><span data-ar-only lang="ar">اطلب الدفتر</span></a>
+    </div>
+  </main>
+  <script>
+    const root=document.documentElement, language=document.getElementById('language');
+    let ar=false;try{ar=localStorage.awLanguage==='ar'}catch{}
+    function render(){
+      root.lang=ar?'ar':'en';root.dir=ar?'rtl':'ltr';
+      document.title=ar?'سياسة التوصيل والاستبدال والاسترجاع · Algerian Warriors':'Delivery and returns policy · Algerian Warriors';
+      language.textContent=ar?'English':'العربية';
+    }
+    language.addEventListener('click',()=>{ar=!ar;try{localStorage.awLanguage=ar?'ar':'en'}catch{}render()});render();
+  </script>
+</body>
+</html>
