@@ -12,10 +12,11 @@ function render(){
  document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
  document.title=active[label]+' · Algerian Warriors';
  document.querySelector('h1').textContent=active[label];document.querySelector('p').textContent=active[ar?4:3];
- document.querySelector('small').textContent=active[0]==='mindset'?(ar?'فلسفتنا · نص مقترح للمراجعة':'Our philosophy · Draft for review'):(ar?'فلسفتنا':'Our philosophy');
+ document.querySelector('small').textContent=ar?'فلسفتنا':'Our philosophy';
  language.textContent=ar?'English':'العربية';
  document.querySelector('nav').replaceChildren(...chapters.map(chapter=>{const a=document.createElement('a');a.href='/philosophy/'+chapter[0];a.textContent=chapter[label];if(chapter===active)a.setAttribute('aria-current','page');return a}));
 }
 language.onclick=()=>{localStorage.awLanguage=localStorage.awLanguage==='ar'?'en':'ar';render()};render();
 </script></html>
+
 
