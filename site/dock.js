@@ -66,7 +66,7 @@
     if(!gallery||!main||!order||!price)return;
     root.classList.add('aw-rc03-journal');
     const section=order.parentElement;
-    const trust=el('div','aw-shop-trust');trust.append(copy('span','','Cash on delivery','الدفع عند الاستلام'),copy('span','','ZR Express','ZR Express'),copy('span','','A5 · 90 days','A5 · 90 يومًا'));order.before(trust);
+    const trust=el('div','aw-shop-trust');trust.append(copy('span','','Cash on delivery','الدفع عند الاستلام'),copy('span','','ZR Express','ZR Express'));order.after(trust);
     order.after(copy('p','aw-shop-note','Review your exact total, current offer and delivery fee at checkout.','راجع المبلغ النهائي والعرض الحالي ورسوم التوصيل عند الطلب.'));
     const detail=el('section','aw-shop-detail');detail.append(copy('div','aw-shop-kicker','INSIDE THE JOURNAL','داخل الدفتر'),copy('h2','','Your next 90 days, on paper.','تسعون يومًا من الانضباط، على الورق.'));
     const grid=el('div','aw-shop-grid');
@@ -77,10 +77,17 @@
     const policy=copy('a','aw-trust-policy','Read the full delivery and returns policy','اقرأ سياسة التوصيل والاستبدال والاسترجاع كاملة');policy.href='/delivery-policy';detail.append(faq,policy);main.append(detail);
     // Use the same public catalog and one-unit promotion logic as checkout; never modify the order API.
     let catalog=null;let loaded=false;
-    function showPrice(){if(!loaded){price.textContent=tr('Checking current price…','جاري التحقق من السعر الحالي…');return}
+    const sticky=el('div','aw-order-sticky'),stickyPrice=el('strong'),stickyLink=copy('a','','Order the Journal','اطلب دفتر المحارب');
+    stickyLink.href='/order';sticky.append(stickyPrice,stickyLink);document.body.append(sticky);
+    const measureSticky=()=>root.style.setProperty('--aw-sticky-height',sticky.offsetHeight+'px');
+    if(typeof ResizeObserver==='function')new ResizeObserver(measureSticky).observe(sticky);measureSticky();
+    const initialPrice=price.textContent;
+    function syncSticky(){stickyPrice.textContent=price.querySelector('.aw-price-now')?.textContent||price.textContent;stickyLink.hidden=loaded&&(!catalog||catalog.maximum===0);order.hidden=stickyLink.hidden;}
+    const watchPrice=new MutationObserver(syncSticky);watchPrice.observe(price,{childList:true,subtree:true,characterData:true});
+    function showPrice(){if(!loaded){price.textContent=initialPrice;syncSticky();return}
       const valid=catalog&&Number.isSafeInteger(catalog.unitPrice)&&Number.isSafeInteger(catalog.discountPerUnit)&&Number.isSafeInteger(catalog.promotionalRemaining)&&catalog.discountPerUnit>=0&&catalog.discountPerUnit<=catalog.unitPrice&&catalog.promotionalRemaining>=0;
-      if(!valid){price.textContent=tr('Confirm current price at checkout','تحقّق من السعر الحالي في صفحة الطلب');return}
-      if(catalog.maximum===0){price.textContent=tr('Ordering currently unavailable','الطلب غير متاح حاليًا');return}
+      if(!valid){price.textContent=tr('Price unavailable. Contact us on WhatsApp.','تعذّر تحميل السعر. تواصل معنا عبر واتساب.');catalog=null;syncSticky();return}
+      if(catalog.maximum===0){price.textContent=tr('Ordering currently unavailable','الطلب غير متاح حاليًا');syncSticky();return}
       const discount=catalog.promotionalRemaining>0?catalog.discountPerUnit:0;
       const amount=catalog.unitPrice-discount;
       const format=n=>n.toLocaleString('en-US')+tr(' DZD',' دج');
@@ -99,7 +106,7 @@
       }else{price.classList.remove('aw-price-animated');delete price.dataset.awOfferPlayed}
     }
     localized.push(showPrice);listen();
-    fetch('/api/journal/catalog',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).then(d=>{catalog=d}).catch(()=>{}).finally(()=>{loaded=true;showPrice()});
+    fetch('/api/journal/catalog',{cache:'no-store',signal:AbortSignal.timeout(8000)}).then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).then(d=>{catalog=d}).catch(()=>{}).finally(()=>{loaded=true;showPrice()});
     // Native accessible dialog; leaves existing gallery navigation and animation untouched.
     if(typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal)return;
     const actions=el('div','aw-shop-actions'),open=copy('button','','Enlarge image','تكبير الصورة');open.type='button';
@@ -175,3 +182,4 @@
   window.addEventListener('pagehide',clearAll);
   motion.addEventListener?.('change',clearAll);
 })();
+

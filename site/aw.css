@@ -210,3 +210,32 @@ body.aw-trust-page{background:#141415;color:#f1ede7;font:16px/1.7 system-ui,sans
 .aw-trust-page a{color:inherit}
 
 .aw-trust-page .aw-error-code{font:700 clamp(3rem,15vw,6rem)/1 Georgia,serif;color:#a6192e;margin-block:15px}
+
+
+/* Conversion: mobile order bar sits above the measured dock, with reserved content space. */
+.aw-order-sticky{display:none}
+@media(max-width:740px){
+ html.aw-rc03-journal body{padding-bottom:calc(var(--aw-dock-height,64px) + var(--aw-sticky-height,58px) + max(8px,env(safe-area-inset-bottom)) + 24px)!important}
+ html.aw-rc03-journal{scroll-padding-bottom:calc(var(--aw-dock-height,64px) + var(--aw-sticky-height,58px) + max(8px,env(safe-area-inset-bottom)) + 24px)}
+ html.aw-rc03-journal body main{padding:10px 12px;gap:10px}
+ html.aw-rc03-journal body header{padding:10px 12px}
+ html.aw-rc03-journal body main>section:first-of-type{padding:12px}
+ html.aw-rc03-journal body h1{font-size:clamp(26px,7vw,36px);margin:4px 0}
+ html.aw-rc03-journal body #tag{font-size:.82rem;margin:4px 0}
+ html.aw-rc03-journal body #price{margin:6px 0}
+ html.aw-rc03-journal body #delivery{margin:4px 0;font-size:.78rem}
+ html.aw-rc03-journal .awj-stage{aspect-ratio: 2/1}
+ html.aw-rc03-journal .gallery-story{font-size:.92rem;line-height:1.35;padding:5px 8px;margin-top:4px}
+ html.aw-rc03-journal .awj-thumbnails{padding-top:4px;gap:4px}
+ html.aw-rc03-journal .awj-thumbnails button{min-height:44px}
+ html.aw-rc03-journal .awj-meta{margin:3px 0}
+ html.aw-rc03-journal .aw-shop-actions{margin:2px 0}
+ html.aw-rc03-journal .aw-shop-actions small{display:none}
+ html.aw-rc03-journal .aw-shop-trust{margin:5px 0}
+ html.aw-rc03-journal .aw-shop-trust span{padding:3px 7px}
+ html.aw-rc03-journal .aw-trust-actions{gap:5px;margin:5px 0}
+ .aw-order-sticky{position:fixed;z-index:199;left:50%;transform:translateX(-50%);bottom:calc(var(--aw-dock-height,64px) + max(8px,env(safe-area-inset-bottom)) + 5px);width:min(calc(100% - 16px),574px);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:#171b1e;border:1px solid #414951;border-radius:12px;color:#eee;box-sizing:border-box}
+ .aw-order-sticky strong{font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+ .aw-order-sticky a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border-radius:8px;background:var(--aw-crimson);color:white;text-decoration:none;font-weight:700;text-align:center}
+ .aw-order-sticky a[hidden],#orderLink[hidden]{display:none!important}
+}

@@ -44,23 +44,28 @@ export default async function handler(req,res){
  if(req.method === 'GET' && req.url === '/api/alliance/directory') return reply(200,await directory(db));
  if(req.method==='GET' && req.url==='/api/journal/catalog') return reply(200,await catalog(db));
  if(serveIdentity(req,res))return;
- const pages={'/':'home.html','/join':'join.html','/journal':'journal.html','/order':'order.html','/alliance':'alliance.html','/privacy-en':'privacy-en.html','/privacy-ar':'privacy-ar.html','/delivery-policy':'delivery-policy.html'};
+ const pages={'/':'home.html','/about':'about.html','/community':'identity/aw-community.html','/university-club':'identity/aw-university-club.html','/join':'join.html','/journal':'journal.html','/order':'order.html','/alliance':'alliance.html','/privacy-en':'privacy-en.html','/privacy-ar':'privacy-ar.html','/delivery-policy':'delivery-policy.html'};
  const template=Object.hasOwn(pages,req.url)?pages[req.url]:/^\/philosophy\/(mindset|mind|body|spirit|code)$/.test(req.url)?'philosophy.html':null;
  if(['GET','HEAD'].includes(req.method) && template){
    res.setHeader('Content-Type','text/html; charset=utf-8');
    if(req.method==='HEAD') return res.end();
-   let html=page(template,req.url);
+   let html=['home.html','about.html','identity/aw-community.html','identity/aw-university-club.html'].includes(template)?readFileSync(new URL(template,import.meta.url),'utf8'):page(template,req.url);
    if(template==='journal.html' || template==='home.html'){
      res.setHeader('Cache-Control','no-store');
-     const offer=await catalog(db);
-     const active=offer.promotionalRemaining>0;
-     const price=(unitPrice-(active ? offer.discountPerUnit : 0)).toLocaleString('en-US');
-     html=html.replaceAll('__JOURNAL_PRICE_EN__',price+' DZD'+(active?' · 30% off the first 30 journals':''))
-              .replaceAll('__JOURNAL_PRICE_AR__',price+' دج'+(active?' · خصم 30٪ على أول 30 دفترًا':''));
+     let en='Price unavailable · WhatsApp',ar='السعر غير متاح · واتساب',stockEn='Check availability',stockAr='تحقّق من التوفر';
+     try {
+       const offer=await catalog(db),active=offer.promotionalRemaining>0;
+       const price=(offer.unitPrice-(active?offer.discountPerUnit:0)).toLocaleString('en-US');
+       en=price+' DZD';ar=price+' دج';
+       stockEn=offer.remaining+' in stock';stockAr='المتوفر: '+offer.remaining;
+       if(template==='home.html'&&active){en+=' · 30% off the first 30 journals';ar+=' · خصم 30٪ على أول 30 دفترًا';}
+       if(!offer.remaining&&template==='home.html')html=html.replace('class="primary order"','hidden class="primary order"');
+     } catch {}
+     html=html.replaceAll('__JOURNAL_PRICE_EN__',en).replaceAll('__JOURNAL_PRICE_AR__',ar).replaceAll('__STOCK_EN__',stockEn).replaceAll('__STOCK_AR__',stockAr);
    }
    return res.end(html);
  }
- const assets = {'/destination-picker.js':'destination-picker.js','/checkout.js':'checkout.js','/app.js':'app.js','/dock.js':'dock.js','/alliance.js':'alliance.js','/aw.css':'aw.css'};
+ const assets = {'/home.css':'home.css','/home.js':'home.js','/destination-picker.js':'destination-picker.js','/checkout.js':'checkout.js','/app.js':'app.js','/dock.js':'dock.js','/alliance.js':'alliance.js','/aw.css':'aw.css'};
  if(req.method === 'GET' && Object.hasOwn(assets,req.url)) {
    const file=assets[req.url];
    res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html; charset=utf-8');
@@ -107,3 +112,4 @@ export default async function handler(req,res){
  return row.application===data?reply(200,{reference:row.reference}):reply(409,{});
  }catch{return reply(503,{})}
 }
+
