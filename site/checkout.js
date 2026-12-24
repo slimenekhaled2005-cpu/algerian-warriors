@@ -2,7 +2,7 @@ import {createPicker} from '/destination-picker.js';
 const byId = id => document.getElementById(id);
 const form = byId('checkout');
 const fields = form.elements;
-let ar = localStorage.awLanguage === 'ar';
+let ar = localStorage.awLanguage !== 'en';
 let catalog, receipt, busy = false, message = '';
 const t = (en, arabic) => ar ? arabic : en;
 const money = amount => Number.isSafeInteger(amount) ? amount.toLocaleString('en-US') + t(' DZD',' دج') : '—';
@@ -19,7 +19,7 @@ function resetDelivery(){
   for(const radio of fields.method)radio.checked=false;
   render();
 }
-function translate() {
+function translate() {document.title=ar?'اطلب دفتر المحارب | Algerian Warriors':'Order · Algerian Warriors';
   document.documentElement.lang = t('en','ar');
   document.documentElement.dir = t('ltr','rtl');
   byId('lang').textContent = t('العربية','English');
@@ -105,3 +105,4 @@ form.onsubmit = async event => {
 };
 translate();
 refresh();
+

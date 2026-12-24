@@ -1,9 +1,9 @@
 <!doctype html>
-<html data-page="about" lang="en" dir="ltr"
+<html data-page="about" lang="ar" dir="rtl"
   ><head
-    ><meta charset="utf-8" />
+    ><script>try{if(localStorage.awLanguage==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch{}</script><meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Algerian Warriors | About the initiative</title>
+    <title>عن مبادرة المحاربين الجزائريين</title>
     
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="/home.css" />
     <script>
       try {
-        const ar = localStorage.awLanguage === "ar";
+        const ar = localStorage.awLanguage !== "en";
         document.documentElement.lang = ar ? "ar" : "en";
         document.documentElement.dir = ar ? "rtl" : "ltr";
       } catch {}
@@ -80,3 +80,4 @@
     ></body
   ></html
 >
+

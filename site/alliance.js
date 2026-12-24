@@ -1,7 +1,7 @@
 (() => {
   const form=document.querySelector('#application'), output=form.querySelector('output');
   let records, failed=false, receipt='', error='', key=crypto.randomUUID(), previous='';
-  const ar=()=>localStorage.awLanguage==='ar';
+  const ar=()=>localStorage.awLanguage!=='en';
   const t=(en,arabic)=>ar()?arabic:en;
   function record(parent, obj, keys){
     const box=document.createElement('article');box.className='entry';
@@ -15,7 +15,7 @@
     }
     parent.append(box);
   }
-  function render(){
+  function render(){document.title=t('AW — THE ALLIANCE','تحالف AW');
     document.documentElement.lang=t('en','ar');document.documentElement.dir=t('ltr','rtl');
     document.querySelector('#language').textContent=t('العربية','English');
     form.querySelectorAll('option[data-ar]').forEach(o=>o.textContent=ar()?o.dataset.ar:o.dataset.en);
@@ -46,3 +46,4 @@
   render();
   fetch('/api/alliance/directory').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{records=d;render()}).catch(()=>{failed=true;render()});
 })();
+

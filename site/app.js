@@ -4,9 +4,9 @@ const $=s=>document.querySelector(s), f=$('form'),out=$('output'),submit=$('[typ
 function newRequestKey() {
   return Array.from(crypto.getRandomValues(new Uint8Array(18)), byte => byte.toString(16).padStart(2, '0')).join('');
 }
-let ar=localStorage.awLanguage==='ar',reference='',errors=[],failed=false,key=newRequestKey(),last='';
+let ar=localStorage.awLanguage!=='en',reference='',errors=[],failed=false,key=newRequestKey(),last='';
 const words=()=>ar?['الاسم الكامل','العمر','رقم الهاتف','الولاية','ما الموضوع الذي تحبّ أن تناقشه داخل Algerian Warriors؟','قرأتُ سياسة الخصوصية وأوافق على ميثاق Algerian Warriors.']:['Full name','Age','Phone number','Wilaya','What topic would you like to discuss within Algerian Warriors?','I have read the Privacy Policy and agree to the Algerian Warriors Code.'];
-function render(){
+function render(){document.title=ar?'انضم إلى Algerian Warriors':'Join · Algerian Warriors';
  document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('#lang').textContent=ar?'English':'العربية';
  $('#title').textContent=ar?'انضمّ إلى الحركة':'Join the Movement';
  $('#notice').hidden=true;
@@ -40,5 +40,6 @@ f.onsubmit=async e=>{e.preventDefault();if(submit.disabled)return;submit.disable
  const data={name:f.elements.name.value,age:f.age.value===''?null:Number(f.age.value),phone:f.phone.value,wilaya:Number(f.wilaya.value),topic:f.topic.value,agree:f.agree.checked};
  if(last!==JSON.stringify(data))key=newRequestKey();last=JSON.stringify(data);
  try{const r=await fetch('/api/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,key})}),result=await r.json();errors=result.errors||[];failed=!r.ok&&!errors.length;if(r.ok&&result.reference)reference=result.reference;if(errors.length)f.elements[errors[0]].focus()}catch{failed=true}finally{submit.disabled=false;render()}};
+
 
 
