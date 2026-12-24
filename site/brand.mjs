@@ -26,9 +26,9 @@ export function page(file,path){
    html=html.replace('href="/#participate"','href="/community"');
  }
  if(path==='/journal'){
-   html=metadata(html,'دفتر المحارب | Algerian Warriors','An A5, 90-day journal for weekly planning, daily habits and personal development. Cash on delivery in Algeria.');
+   html=metadata(html,'دفتر المحارب | Algerian Warriors','An A5, 12-week journal for weekly planning, daily habits and personal development. Cash on delivery in Algeria.');
    html=html.replace('<h1></h1><p id="tag"></p>','<h1>دفتر المحارب</h1><p id="tag">كُن الشخص الذي وعدت نفسك أن تكونه.</p>');
-   const product={'@context':'https://schema.org','@type':'Product','@id':origin+'/journal#product',name:'The Warrior’s Journal',description:'A 90-day A5 journal for weekly planning, daily habits and progress review.',url:origin+'/journal',brand:{'@type':'Brand',name:'Algerian Warriors'}};
+   const product={'@context':'https://schema.org','@type':'Product','@id':origin+'/journal#product',name:'The Warrior’s Journal',description:'A 12-week A5 journal for weekly planning, daily habits and progress review.',url:origin+'/journal',brand:{'@type':'Brand',name:'Algerian Warriors'}};
    html=html.replace(/<\/title>/i,'</title><script type="application/ld+json">'+JSON.stringify(product)+'</script>');
  }
  return html;
