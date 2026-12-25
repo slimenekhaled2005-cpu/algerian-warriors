@@ -15,12 +15,13 @@ export function page(file,path){
  if(key){
    const d=pillars[key],title=d.title+' | Algerian Warriors';
    html=metadata(html,title,d.description);
+   if(key==='body') html=html.replace(/<\/title>/i,'</title><meta name="googlebot" content="noindex,follow">');
    html=html.replace('<main><small></small><h1></h1><p></p></main><nav></nav>','<main><small>Our philosophy'+(key==='code'?'':' · Draft for review')+'</small><h1>'+e(d.title)+'</h1><p>'+e(d.enText)+'</p></main><nav aria-label="Our philosophy"><a href="/philosophy/mindset">The Warrior Mindset</a>'+Object.entries(pillars).map(([k,v])=>'<a href="/philosophy/'+k+'"'+(key===k?' aria-current="page"':'')+'>'+e(v.title)+'</a>').join('')+'</nav>');
  }
  if(path==='/'){
    html=html.replaceAll('href="/join"><span lang="en">Community</span>','href="/community"><span lang="en">Community</span>');
    html=html.replace('href="#club"','href="/university-club"');
-   html=html.replace('><small>© 2026 Algerian Warriors</small>','><div class="footlinks"><a href="/university-club"><span lang="en">AW University Club</span><span lang="ar">نادي AW الجامعي</span></a><a href="/study"><span lang="en">Discover AW Study</span><span lang="ar">اكتشف AW STUDY</span></a></div><small>© 2026 Algerian Warriors</small>');
+   html=html.replace('><small>© 2026 Algerian Warriors</small>','><div class="footlinks"><a href="/university-club"><span lang="en">AW University Club</span><span lang="ar">نادي AW الجامعي</span></a><a href="https://study.algerianwarriors.com/study"><span lang="en">Discover AW STUDY</span><span lang="ar">اكتشف AW STUDY</span></a></div><small>© 2026 Algerian Warriors</small>');
  }
  if(path==='/about'){
    html=html.replace('href="/#participate"','href="/community"');
