@@ -15,7 +15,6 @@ export function page(file,path){
  if(key){
    const d=pillars[key],title=d.title+' | Algerian Warriors';
    html=metadata(html,title,d.description);
-   if(key==='body') html=html.replace(/<\/title>/i,'</title><meta name="googlebot" content="noindex,follow">');
    html=html.replace('<main><small></small><h1></h1><p></p></main><nav></nav>','<main><small>Our philosophy'+(key==='code'?'':' · Draft for review')+'</small><h1>'+e(d.title)+'</h1><p>'+e(d.enText)+'</p></main><nav aria-label="Our philosophy"><a href="/philosophy/mindset">The Warrior Mindset</a>'+Object.entries(pillars).map(([k,v])=>'<a href="/philosophy/'+k+'"'+(key===k?' aria-current="page"':'')+'>'+e(v.title)+'</a>').join('')+'</nav>');
  }
  if(path==='/'){
