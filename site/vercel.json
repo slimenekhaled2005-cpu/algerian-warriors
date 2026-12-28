@@ -24,7 +24,7 @@
       "schedule": "15 3 * * *"
     }
   ],
-  "buildCommand": "mkdir -p public && cp photos/shield.png public/aw-shield.png && cp identity/sitemap.xml public/sitemap.xml && cp identity/robots.txt public/robots.txt && cp identity/aw-community.html public/aw-community.html && cp identity/aw-university-club.html public/aw-university-club.html",
+  "buildCommand": "mkdir -p public && cp photos/shield.png public/aw-shield.png && cp identity/sitemap.xml identity/robots.txt identity/aw-community.html identity/aw-university-club.html public/",
   "outputDirectory": "public",
   "installCommand": "",
   "redirects": [
