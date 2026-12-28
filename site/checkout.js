@@ -2,7 +2,7 @@ import {createPicker} from '/destination-picker.js';
 const byId = id => document.getElementById(id);
 const form = byId('checkout');
 const fields = form.elements;
-let ar = localStorage.awLanguage === 'ar';
+let ar = localStorage.awLanguage !== 'en';
 let catalog, receipt, busy = false, message = '';
 const t = (en, arabic) => ar ? arabic : en;
 const money = amount => Number.isSafeInteger(amount) ? amount.toLocaleString('en-US') + t(' DZD',' دج') : '—';
@@ -19,7 +19,9 @@ function resetDelivery(){
   for(const radio of fields.method)radio.checked=false;
   render();
 }
+const whatsapp = text => 'https://wa.me/213780585353?text='+encodeURIComponent(text);
 function translate() {
+  document.title = t('Order the Journal','اطلب دفتر المحارب')+' | Algerian Warriors';
   document.documentElement.lang = t('en','ar');
   document.documentElement.dir = t('ltr','rtl');
   byId('lang').textContent = t('العربية','English');
@@ -46,6 +48,15 @@ function render() {
       ? selected && catalog ? t('Not available in your destination.','غير متوفر في منطقتك.') : t('Select your destination','اختر وجهتك')
       : money(amount);
   }
+  const unavailable = selected && catalog && !['home','desk'].some(method => Number.isSafeInteger(row?.[method]));
+  const help = byId('noDelivery');
+  help.hidden = !unavailable;
+  if (unavailable) {
+    const place = commune[t('fr','ar')]+' — '+wilayaPicker.value[t('fr','ar')];
+    help.firstElementChild.textContent = t('Delivery to your area cannot be priced online yet. Message us and we will check with the carrier.','لا نستطيع حساب التوصيل إلى منطقتك من الموقع حاليًا. راسلنا وسنسأل شركة التوصيل.');
+    help.lastElementChild.textContent = t('Ask on WhatsApp','اسألنا على واتساب');
+    help.lastElementChild.href = whatsapp(t('Hello, I want to order The Warrior’s Journal to: ','السلام عليكم، أريد طلب دفتر المحارب إلى: ')+place);
+  }
   toggleField('addressField',fields.address,fields.method.value === 'home');
   const max = catalog?.maximum ?? 0;
   fields.quantity.max = max;
@@ -69,6 +80,13 @@ function render() {
   form.hidden = Boolean(receipt);
   const errors = {stock:t('Stock or offer availability changed. Review the updated total before submitting again.','تغيّر المخزون أو توفر العرض. راجع المبلغ المحدّث قبل إرسال الطلب مجددًا.'),invalid:t('Check your phone and delivery details.','راجع رقم الهاتف وبيانات التوصيل.'),retry:t('Could not confirm your order. Please retry.','تعذّر تأكيد الطلب. أعد المحاولة.'),load:t('Could not load prices. Reload this page.','تعذّر تحميل الأسعار. أعد تحميل الصفحة.')};
   byId('status').textContent = receipt ? t('Order received · ','تم استلام طلبك · ')+receipt.reference+' · '+money(receipt.total) : errors[message] || '';
+  const next = byId('nextStep');
+  next.hidden = !receipt;
+  if (receipt) {
+    next.firstElementChild.textContent = t('We will contact you on your phone number to confirm the order before shipping. Keep your reference.','سنتواصل معك على رقم هاتفك لتأكيد الطلب قبل الإرسال. احتفظ برقم المرجع.');
+    next.lastElementChild.textContent = t('Message us on WhatsApp','راسلنا على واتساب');
+    next.lastElementChild.href = whatsapp(t('Hello, my order reference is: ','السلام عليكم، مرجع طلبي: ')+receipt.reference);
+  }
 }
 async function refresh() {
   try {

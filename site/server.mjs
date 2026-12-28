@@ -77,8 +77,8 @@ export default async function handler(req,res){
    await cleanExpiredApplications();
    return reply(200, {ok: true});
  }
- if(req.method==='GET' && /^\/photos\/(?:shield\.png|[1-5]\.webp)$/.test(req.url)){
-   res.setHeader('Content-Type',req.url.endsWith('.png')?'image/png':'image/webp');
+ if(req.method==='GET' && /^\/photos\/(?:shield\.png|journal-share\.jpg|[1-5]\.webp)$/.test(req.url)){
+   res.setHeader('Content-Type',req.url.endsWith('.png')?'image/png':req.url.endsWith('.jpg')?'image/jpeg':'image/webp');
    return res.end(readFileSync(new URL('.'+req.url,import.meta.url)));
  }
  if(req.method!=='POST'||!['/api/join','/api/orders','/api/alliance'].includes(req.url))return reply(404,{});

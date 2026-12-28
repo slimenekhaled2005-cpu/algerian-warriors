@@ -1,7 +1,7 @@
 (() => {
   const form=document.querySelector('#application'), output=form.querySelector('output');
   let records, failed=false, receipt='', error='', key=crypto.randomUUID(), previous='';
-  const ar=()=>localStorage.awLanguage==='ar';
+  const ar=()=>localStorage.awLanguage!=='en';
   const t=(en,arabic)=>ar()?arabic:en;
   function record(parent, obj, keys){
     const box=document.createElement('article');box.className='entry';

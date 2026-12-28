@@ -13,9 +13,9 @@ export function page(file,path){
  let html=originalPage(file,path);
  const key=String(path).match(/^\/philosophy\/(mind|body|spirit|code)$/)?.[1];
  if(key){
-   const d=pillars[key],title=d.title+' | Algerian Warriors';
-   html=metadata(html,title,d.description);
-   html=html.replace('<main><small></small><h1></h1><p></p></main><nav></nav>','<main><small>Our philosophy'+(key==='code'?'':' · Draft for review')+'</small><h1>'+e(d.title)+'</h1><p>'+e(d.enText)+'</p></main><nav aria-label="Our philosophy"><a href="/philosophy/mindset">The Warrior Mindset</a>'+Object.entries(pillars).map(([k,v])=>'<a href="/philosophy/'+k+'"'+(key===k?' aria-current="page"':'')+'>'+e(v.title)+'</a>').join('')+'</nav>');
+   const d=pillars[key],title=d.ar+' | Algerian Warriors';
+   html=metadata(html,title,d.arText.split('.')[0]+'.');
+   html=html.replace('<main><small></small><h1></h1><p></p></main><nav></nav>','<main><small>فلسفتنا'+(key==='code'?'':' · نص مقترح للمراجعة')+'</small><h1>'+e(d.ar)+'</h1><p>'+e(d.arText)+'</p></main><nav aria-label="فلسفتنا"><a href="/philosophy/mindset">عقلية المحارب</a>'+Object.entries(pillars).map(([k,v])=>'<a href="/philosophy/'+k+'"'+(key===k?' aria-current="page"':'')+'>'+e(v.ar)+'</a>').join('')+'</nav>');
  }
  if(path==='/'){
    html=html.replaceAll('href="/join"><span lang="en">Community</span>','href="/community"><span lang="en">Community</span>');
@@ -26,10 +26,13 @@ export function page(file,path){
    html=html.replace('href="/#participate"','href="/community"');
  }
  if(path==='/journal'){
-   html=metadata(html,'The Warrior’s Journal | Algerian Warriors','An A5, 90-day journal for weekly planning, daily habits and personal development. Cash on delivery in Algeria.');
-   html=html.replace('<h1></h1><p id="tag"></p>','<h1>The Warrior’s Journal</h1><p id="tag">Become the person you promised yourself to be.</p>');
-   const product={'@context':'https://schema.org','@type':'Product','@id':origin+'/journal#product',name:'The Warrior’s Journal',description:'A 90-day A5 journal for weekly planning, daily habits and progress review.',url:origin+'/journal',brand:{'@type':'Brand',name:'Algerian Warriors'}};
+   html=metadata(html,'دفتر المحارب | Algerian Warriors','دفتر A5 يمتدّ على 12 أسبوعًا للتخطيط الأسبوعي والعادات اليومية. الدفع عند الاستلام في الجزائر.');
+   html=html.replace('<h1></h1><p id="tag"></p>','<h1>دفتر المحارب</h1><p id="tag">كُن الشخص الذي وعدت نفسك أن تكونه.</p>');
+   const product={'@context':'https://schema.org','@type':'Product','@id':origin+'/journal#product',name:'دفتر المحارب — The Warrior’s Journal',image:origin+'/photos/journal-share.jpg',description:'دفتر A5 يمتدّ على 12 أسبوعًا للتخطيط الأسبوعي والعادات اليومية ومراجعة التقدّم.',url:origin+'/journal',brand:{'@type':'Brand',name:'Algerian Warriors'}};
    html=html.replace(/<\/title>/i,'</title><script type="application/ld+json">'+JSON.stringify(product)+'</script>');
+ }
+ if(path==='/journal'||path==='/order'){
+   html=html.replaceAll('content="'+origin+'/photos/shield.png"','content="'+origin+'/photos/journal-share.jpg"').replace('name="twitter:card" content="summary"','name="twitter:card" content="summary_large_image"');
  }
  return html;
 }

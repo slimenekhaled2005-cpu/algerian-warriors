@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><link rel="stylesheet" href="/aw.css"><script defer src="/dock.js"></script><meta charset=utf-8><!--aw-identity--><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Warrior’s Journal | Algerian Warriors</title><style>*{box-sizing:border-box}body{margin:0;background:#141415;color:#f2efea;font:16px/1.5 system-ui}header,main{max-width:1200px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;letter-spacing:.12em}main{display:grid;grid-template-columns:1.6fr 1fr;gap:4vw;align-items:center;padding-block:6vh}figure{margin:0;min-width:0}#photo{width:100%;display:block;aspect-ratio:1.5;touch-action:pan-y}nav{display:flex;gap:5px;padding-top:10px}button{color:inherit;background:#222;border:1px solid #555;padding:8px;cursor:pointer}nav button{width:20%;padding:2px}nav img{width:100%;display:block}button[aria-pressed=true]{border:2px solid #da5959}h1{font:clamp(38px,5vw,76px)/1.02 Georgia,serif;margin:12px 0}figcaption{margin-top:8px;color:#ccc}@media(max-width:740px){main{display:flex;flex-direction:column;align-items:stretch;padding-top:22px;gap:20px}}.gallery-slide{position:relative}
+<!doctype html><html lang="ar" dir="rtl"><link rel="stylesheet" href="/aw.css"><script defer src="/dock.js"></script><meta charset=utf-8><!--aw-identity--><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>دفتر المحارب | Algerian Warriors</title><style>*{box-sizing:border-box}body{margin:0;background:#141415;color:#f2efea;font:16px/1.5 system-ui}header,main{max-width:1200px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;letter-spacing:.12em}main{display:grid;grid-template-columns:1.6fr 1fr;gap:4vw;align-items:center;padding-block:6vh}figure{margin:0;min-width:0}#photo{width:100%;display:block;aspect-ratio:1.5;touch-action:pan-y}nav{display:flex;gap:5px;padding-top:10px}button{color:inherit;background:#222;border:1px solid #555;padding:8px;cursor:pointer}nav button{width:20%;padding:2px}nav img{width:100%;display:block}button[aria-pressed=true]{border:2px solid #da5959}h1{font:clamp(38px,5vw,76px)/1.02 Georgia,serif;margin:12px 0}figcaption{margin-top:8px;color:#ccc}@media(max-width:740px){main{display:flex;flex-direction:column;align-items:stretch;padding-top:22px;gap:20px}}.gallery-slide{position:relative}
 .gallery-story{position:absolute;top:50%;left:5%;width:40%;transform:translateY(-50%);padding:12px;background:#141415ce;border-inline-start:2px solid #da5959;font:400 clamp(24px,1.9vw,30px)/1.28 Baskervville,"Baskerville Old Face",Georgia,serif;text-wrap:pretty}
 .gallery-story[data-side="back"]{left:auto;right:5%}
 :lang(ar).gallery-story{font-family:"Noto Naskh Arabic","Traditional Arabic","Geeza Pro",Georgia,serif;line-height:1.55}.gallery-story p{margin:0}
@@ -132,8 +132,8 @@ aw-journal-gallery {
 #orderLink{display:inline-block;background:#eeeae4;color:#171718;padding:12px 22px;text-decoration:none;border-radius:3px}</style><header><!--aw-brand--><button id="language"></button></header><main><aw-journal-gallery></aw-journal-gallery><section><small>A5</small><h1></h1><p id="tag"></p><strong id="price"></strong><p id="delivery"></p><a id="orderLink" href="/order"></a></section></main><script type="module">
 const storyCopy = {
   front: [
-    'A 90-day journal to plan your weeks, track your daily habits, and see how far you’ve come.',
-    'دفتر يمتدّ على 90 يومًا لتخطّط لأسابيعك، وتتابع عاداتك اليومية، وتراجع تقدّمك.'
+    'A 12-week journal to plan your weeks, track your daily habits, and see how far you’ve come.',
+    'دفتر يمتدّ على 12 أسبوعًا لتخطّط لأسابيعك، وتتابع عاداتك اليومية، وتراجع تقدّمك.'
   ],
   back: [
     'On the first page, you made yourself a promise. What did you learn on the days you kept it? Share your experience with the Algerian Warriors community.',
@@ -145,7 +145,7 @@ const slides = [
   ['Front cover', 'الغلاف الأمامي'],
   ['AW pattern and Personal Promise', 'نقش AW والوعد الشخصي'],
   ['Week 01 Plan and Daily Discipline', 'خطة الأسبوع الأول والانضباط اليومي'],
-  ['90 Days Review and Proof of Progress', 'مراجعة 90 يوم وإثبات التقدّم'],
+  ['Final Review and Proof of Progress', 'المراجعة النهائية وإثبات التقدّم'],
   ['Back cover with QR code and serial number', 'الغلاف الخلفي مع رمز QR والرقم التسلسلي'],
 ].map((labels, i) => ({
   labels,
@@ -392,11 +392,11 @@ class AWJournalGallery extends HTMLElement {
   }
 }
 const $ = selector => document.querySelector(selector);
-let ar = localStorage.awLanguage === 'ar';
+let ar = localStorage.awLanguage !== 'en';
 document.documentElement.lang = ar ? 'ar' : 'en';
 if (!customElements.get('aw-journal-gallery')) customElements.define('aw-journal-gallery', AWJournalGallery);
 
-function render(){document.querySelector('#orderLink').textContent=ar?'اطلب الدفتر':'Order the Journal';document.documentElement.dir=ar?'rtl':'ltr';document.documentElement.lang=ar?'ar':'en';$('#language').textContent=ar?'English':'العربية';$('h1').textContent=ar?'دفتر المحارب':'The Warrior’s Journal';$('#tag').textContent=ar?'كُن الشخص الذي وعدت نفسك أن تكونه.':'Become the person you promised yourself to be.';$('#price').textContent=ar?'__JOURNAL_PRICE_AR__':'__JOURNAL_PRICE_EN__';$('#delivery').textContent=ar?'الدفع عند الاستلام · التوصيل عبر ZR Express':'Cash on delivery · ZR Express';$('aw-journal-gallery').sync()}
+function render(){document.title=(ar?'دفتر المحارب':'The Warrior’s Journal')+' | Algerian Warriors';document.querySelector('#orderLink').textContent=ar?'اطلب الدفتر':'Order the Journal';document.documentElement.dir=ar?'rtl':'ltr';document.documentElement.lang=ar?'ar':'en';$('#language').textContent=ar?'English':'العربية';$('h1').textContent=ar?'دفتر المحارب':'The Warrior’s Journal';$('#tag').textContent=ar?'كُن الشخص الذي وعدت نفسك أن تكونه.':'Become the person you promised yourself to be.';$('#price').textContent=ar?'__JOURNAL_PRICE_AR__':'__JOURNAL_PRICE_EN__';$('#delivery').textContent=ar?'الدفع عند الاستلام · التوصيل عبر ZR Express':'Cash on delivery · ZR Express';$('aw-journal-gallery').sync()}
 $('#language').onclick=()=>{ar=!ar;localStorage.awLanguage=ar?'ar':'en';render()};render();
 </script></html>
 

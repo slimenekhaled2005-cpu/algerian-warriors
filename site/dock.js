@@ -66,14 +66,17 @@
     if(!gallery||!main||!order||!price)return;
     root.classList.add('aw-rc03-journal');
     const section=order.parentElement;
-    const trust=el('div','aw-shop-trust');trust.append(copy('span','','Cash on delivery','الدفع عند الاستلام'),copy('span','','ZR Express','ZR Express'),copy('span','','A5 · 90 days','A5 · 90 يومًا'));order.before(trust);
-    order.after(copy('p','aw-shop-note','Review your exact total, current offer and delivery fee at checkout.','راجع المبلغ النهائي والعرض الحالي ورسوم التوصيل عند الطلب.'));
-    const detail=el('section','aw-shop-detail');detail.append(copy('div','aw-shop-kicker','INSIDE THE JOURNAL','داخل الدفتر'),copy('h2','','Your next 90 days, on paper.','تسعون يومًا من الانضباط، على الورق.'));
+    const trust=el('div','aw-shop-trust');trust.append(copy('span','','Cash on delivery','الدفع عند الاستلام'),copy('span','','ZR Express','ZR Express'),copy('span','','A5 · 12 weeks','12 أسبوعًا · A5'));order.before(trust);
+    const fee=el('p','aw-shop-note');
+    const ask=copy('a','aw-wa','Question? WhatsApp us','عندك سؤال؟ راسلنا على واتساب');ask.target='_blank';ask.rel='noopener';
+    localized.push(()=>{ask.href='https://wa.me/213780585353?text='+encodeURIComponent(tr('Hello, I have a question about The Warrior’s Journal.','السلام عليكم، عندي سؤال عن دفتر المحارب.'))});
+    order.after(fee,ask);
+    const detail=el('section','aw-shop-detail');detail.append(copy('div','aw-shop-kicker','INSIDE THE JOURNAL','داخل الدفتر'),copy('h2','','Your next 12 weeks, on paper.','12 أسبوعًا من الانضباط، على الورق.'));
     const grid=el('div','aw-shop-grid');
     for(const [en,a,d,da] of [['01 / Personal Promise','01 / الوعد الشخصي','Set an intention and write the promise you want to keep.','حدّد نيتك واكتب الوعد الذي تريد الوفاء به.'],['02 / Weekly & daily planning','02 / التخطيط الأسبوعي واليومي','Plan your week and track your daily commitments.','خطّط لأسبوعك وتابع التزاماتك اليومية.'],['03 / Review & progress','03 / المراجعة والتقدّم','Review your progress and reflect on the next step.','راجع تقدّمك وفكّر في الخطوة التالية.']]){const card=el('article');card.append(copy('h3','',en,a),copy('p','',d,da));grid.append(card)}
     detail.append(grid,copy('h2','','Before you order','قبل الطلب'));
     const faq=el('div','aw-shop-faq');
-    for(const [q,qa,a,aa] of [['How do I pay?','كيف أدفع؟','Payment is made on delivery. The order summary shows the payable total.','يتم الدفع عند الاستلام. يعرض ملخص الطلب المبلغ المستحق.'],['How much is delivery?','كم تبلغ رسوم التوصيل؟','Choose your wilaya, commune and available delivery method at checkout to see the fee.','اختر الولاية والبلدية وطريقة التوصيل المتاحة في صفحة الطلب لمعرفة الرسوم.'],['Can I see the inside pages?','هل يمكنني رؤية الصفحات الداخلية؟','Use the image gallery to explore the cover and selected interior pages.','استخدم معرض الصور لاستكشاف الغلاف وصفحات داخلية مختارة.'],['Is the launch offer still available?','هل عرض الإطلاق ما زال متاحًا؟','The applicable offer depends on remaining promotional stock. Checkout confirms the current price before you submit.','يعتمد العرض على المخزون الترويجي المتبقي. تؤكد صفحة الطلب السعر الحالي قبل الإرسال.']]){const d=el('details');d.append(copy('summary','',q,qa),copy('p','',a,aa));faq.append(d)}
+    for(const [q,qa,a,aa] of [['How long does the Journal last?','كم يدوم الدفتر؟','It holds 12 weeks of planning and tracking (84 days).','فيه 12 أسبوعًا من التخطيط والمتابعة، أي 84 يومًا.'],['How do I pay?','كيف أدفع؟','Payment is made on delivery. The order summary shows the payable total.','يتم الدفع عند الاستلام. يعرض ملخص الطلب المبلغ المستحق.'],['How much is delivery?','كم تبلغ رسوم التوصيل؟','Choose your wilaya, commune and available delivery method at checkout to see the fee.','اختر الولاية والبلدية وطريقة التوصيل المتاحة في صفحة الطلب لمعرفة الرسوم.'],['Can I see the inside pages?','هل يمكنني رؤية الصفحات الداخلية؟','Use the image gallery to explore the cover and selected interior pages.','استخدم معرض الصور لاستكشاف الغلاف وصفحات داخلية مختارة.'],['Is the launch offer still available?','هل عرض الإطلاق ما زال متاحًا؟','The applicable offer depends on remaining promotional stock. Checkout confirms the current price before you submit.','يعتمد العرض على المخزون الترويجي المتبقي. تؤكد صفحة الطلب السعر الحالي قبل الإرسال.']]){const d=el('details');d.append(copy('summary','',q,qa),copy('p','',a,aa));faq.append(d)}
     detail.append(faq);main.append(detail);
     // Use the same public catalog and one-unit promotion logic as checkout; never modify the order API.
     let catalog=null;let loaded=false;
@@ -98,8 +101,13 @@
         else price.classList.remove('aw-price-animated');
       }else{price.classList.remove('aw-price-animated');delete price.dataset.awOfferPlayed}
     }
-    localized.push(showPrice);listen();
-    fetch('/api/journal/catalog',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).then(d=>{catalog=d}).catch(()=>{}).finally(()=>{loaded=true;showPrice()});
+    function showFee(){
+      const rows=catalog?[...Object.values(catalog.wilayas||{}),...Object.values(catalog.local||{})]:[];
+      const fees=rows.flatMap(r=>[r.home,r.desk]).filter(n=>Number.isSafeInteger(n)&&n>0);
+      fee.textContent=fees.length?tr('Delivery from '+Math.min(...fees)+' DZD, depending on your wilaya. You see the full total before ordering.','التوصيل ابتداءً من '+Math.min(...fees)+' دج حسب ولايتك. ترى المبلغ الكامل قبل إرسال الطلب.'):tr('Review your exact total and delivery fee at checkout.','راجع المبلغ النهائي ورسوم التوصيل عند الطلب.');
+    }
+    localized.push(showPrice,showFee);listen();
+    fetch('/api/journal/catalog',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).then(d=>{catalog=d}).catch(()=>{}).finally(()=>{loaded=true;showPrice();showFee()});
     // Native accessible dialog; leaves existing gallery navigation and animation untouched.
     if(typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal)return;
     const actions=el('div','aw-shop-actions'),open=copy('button','','Enlarge image','تكبير الصورة');open.type='button';

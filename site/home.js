@@ -134,7 +134,7 @@ function localize() {
   document.querySelector(".privacy").href = "/privacy-" + root.lang;
   document.title = translate(
     "Algerian Warriors | Education, community and projects",
-    "Algerian Warriors | التعليم والمجتمع والمشاريع",
+    "Algerian Warriors | دفتر المحارب والتعليم والمجتمع",
   );
   document.querySelector(".photo").alt = translate("The Warrior’s Journal", "دفتر المحارب");
   renderActivities();

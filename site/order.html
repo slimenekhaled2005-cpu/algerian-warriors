@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><link rel="stylesheet" href="/aw.css"><script defer src="/dock.js"></script><meta charset=utf-8><!--aw-identity--><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Order · Algerian Warriors</title>
+<!doctype html><html lang="ar" dir="rtl"><link rel="stylesheet" href="/aw.css"><script defer src="/dock.js"></script><meta charset=utf-8><!--aw-identity--><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>اطلب دفتر المحارب | Algerian Warriors</title><meta name="description" content="اطلب دفتر المحارب إلى المنزل أو المكتب. الدفع عند الاستلام عبر ZR Express.">
 <style>
 *{box-sizing:border-box} body{background:#141415;color:#f1ede7;font:16px/1.5 system-ui;margin:auto;max-width:760px;padding:24px 18px 100px} header,.money{display:flex;align-items:center;justify-content:space-between;gap:12px} a{color:inherit}h1{font:clamp(2rem,6vw,3rem) Georgia,serif}fieldset,aside{min-width:0;margin:24px 0;padding:18px;border:1px solid #514b49;border-radius:8px}legend,h2{font-size:1.14rem;font-weight:650}label{display:block;margin:10px 0}input,select,button{font:inherit;border-radius:4px;padding:10px}input,select{width:100%;background:#202022;color:inherit;border:1px solid #777}button{cursor:pointer}button:disabled{cursor:default}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px}.card{margin:0;padding:14px;border:1px solid #777;border-radius:6px;cursor:pointer}.card:has(:checked){border-color:#eb9995;background:#332427}.card:has(:disabled){color:#bbb;cursor:default}.card input{width:auto;accent-color:#bb514b}.card strong{display:block;margin-top:6px}.money{padding:5px 0}.total{border-top:1px solid #706664;margin-top:10px;font-weight:bold}output{display:block;margin:16px 0;overflow-wrap:anywhere}#send{width:100%;font-weight:bold}[hidden]{display:none!important}:focus-visible{outline:3px solid #f1b0aa;outline-offset:2px}
 
@@ -20,8 +20,8 @@ html[data-page=order] .expanded .location-control input{border-color:#d0b8b7;cur
 #fee,#total{transition:color .18s}.quote-flash{animation:quote-in .18s ease-out}@keyframes quote-in{from{opacity:.55}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.location-picker *,.quote-flash{transition:none!important;animation:none!important}}
 </style>
-<header><!--aw-brand--><a href="/journal">The Warrior’s Journal</a><button type="button" id="lang">العربية</button></header>
-<h1 data-en="Order the Journal" data-ar="اطلب الدفتر">Order the Journal</h1>
+<header><!--aw-brand--><a href="/journal" data-en="The Warrior’s Journal" data-ar="دفتر المحارب">دفتر المحارب</a><button type="button" id="lang">English</button></header>
+<h1 data-en="Order the Journal" data-ar="اطلب الدفتر">اطلب الدفتر</h1>
 <form id="checkout">
 <fieldset><legend data-en="Customer information" data-ar="معلومات الزبون"></legend>
 <label><span data-en="Full name" data-ar="الاسم الكامل"></span><input name="name" required maxlength="120" autocomplete="name"></label>
@@ -32,6 +32,7 @@ html[data-page=order] .expanded .location-control input{border-color:#d0b8b7;cur
 <fieldset><legend data-en="Delivery method" data-ar="طريقة التوصيل"></legend><div class="cards">
 <label class="card"><input type="radio" name="method" value="home" required> <span data-en="Home delivery" data-ar="التوصيل إلى المنزل"></span><strong id="homePrice"></strong></label>
 <label class="card"><input type="radio" name="method" value="desk" required> <span data-en="Stop Desk" data-ar="الاستلام من المكتب"></span><strong id="deskPrice"></strong></label></div></fieldset>
+<p id="noDelivery" hidden><span></span><a class="aw-wa" target="_blank" rel="noopener"></a></p>
 <fieldset><legend data-en="Quantity" data-ar="الكمية"></legend><label><span data-en="Number of journals" data-ar="عدد الدفاتر"></span><input name="quantity" required type="number" min="1" step="1" value="1"></label><small id="capacity"></small></fieldset>
 <aside aria-live="polite"><h2 data-en="Order summary" data-ar="ملخص الطلب"></h2><strong>THE WARRIOR’S JOURNAL</strong>
 <div class="money"><span data-en="Quantity × unit price" data-ar="الكمية × سعر الدفتر"></span><span id="unit"></span></div>
@@ -42,4 +43,5 @@ html[data-page=order] .expanded .location-control input{border-color:#d0b8b7;cur
 <small data-en="Cash on delivery · ZR Express" data-ar="الدفع عند الاستلام · ZR Express"></small></aside>
 <p><a id="privacy" href="/privacy-en" target="_blank" rel="noopener" data-en="Privacy Policy" data-ar="سياسة الخصوصية"></a></p>
 <button id="send" disabled data-en="Submit order" data-ar="أرسل الطلب"></button></form>
-<output id="status" aria-live="polite"></output><script type="module" src="/checkout.js"></script></html>
+<output id="status" aria-live="polite"></output>
+<section id="nextStep" hidden><p></p><a class="aw-wa" target="_blank" rel="noopener"></a></section><script type="module" src="/checkout.js"></script></html>
