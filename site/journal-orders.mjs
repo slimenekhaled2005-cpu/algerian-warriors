@@ -1,3 +1,4 @@
+import {notifyAfterSave} from './order-notifications.mjs';
 import {locations} from './locations.mjs';
 import {randomUUID} from 'node:crypto';
 import {SETIF_RATES, WILAYA_RATES, RATE_DATE, getDeliveryFee} from './aw-delivery-rates.mjs';
@@ -21,7 +22,7 @@ export async function catalog(db) {
 
 const accepted = new Set(['name','phone','wilaya','communeCode','address','method','quantity','key','quotedDiscountUnits']);
 const clean = value => typeof value === 'string' ? value.trim() : '';
-export async function placeOrder(db, data, reply) {
+export async function placeOrder(db, data, reply, notify = notifyAfterSave) {
   if (Object.keys(data).some(key => !accepted.has(key))) return reply(422,{});
   const {wilaya, communeCode, method, quantity, key} = data;
   const name = clean(data.name);
@@ -48,13 +49,19 @@ export async function placeOrder(db, data, reply) {
     unitPrice,subtotal,discount,deliveryFee,total,payment:'COD',rateDate:RATE_DATE,
     discountedUnits:quotedUnits,inventoryAllocation:'journal-launch-31',status:'received'});
   // The capacity check and reservation are one SQLite write, including across workers.
+  const reference = 'AW-ORDER-'+randomUUID().toUpperCase();
   await db.prepare(`INSERT INTO journal_orders(reference,request_id,details)
     SELECT ?,?,? FROM (${reserved})
     WHERE sold <= CAST(? AS INTEGER)
       AND MIN(CAST(? AS INTEGER), MAX(0, CAST(? AS INTEGER) - sold)) = CAST(? AS INTEGER)
-    ON CONFLICT(request_id) DO NOTHING`).run('AW-ORDER-'+randomUUID().toUpperCase(),key,details,allocated-quantity,quantity,promotionalUnits,quotedUnits);
+    ON CONFLICT(request_id) DO NOTHING`).run(reference,key,details,allocated-quantity,quantity,promotionalUnits,quotedUnits);
   const saved = await db.prepare('SELECT reference,details FROM journal_orders WHERE request_id=?').get(key);
   if (!saved) return reply(409,{error:'availability_changed'});
   if (saved.details !== details) return reply(409,{error:'request_changed'});
+  // The insert trigger queues atomically. A replay must never send a historical order.
+  if (notify && saved.reference === reference) {
+    try { await notify(db, reference); }
+    catch { console.warn('order_notification_worker_unavailable'); }
+  }
   return reply(200,{reference:saved.reference,unitPrice,quantity,subtotal,discount,deliveryFee,total});
 }

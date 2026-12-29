@@ -1,7 +1,10 @@
 import {page,serveIdentity} from './brand.mjs';
 import {initializeAlliance,submit,directory,expirePrivateDetails} from './alliance-store.mjs';
 import {execFile} from 'node:child_process';
-import {stagingDatabase} from './staging-database.mjs';
+import {stagingDatabase,adminTarget} from './staging-database.mjs';
+import {admin} from './admin.mjs';
+import {initializeOperations} from './operations.mjs';
+import {initializeNotifications,notifyAfterSave} from './order-notifications.mjs';
 import {exportOrders} from './export-orders.mjs';
 import http from 'node:http';
 import {DatabaseSync} from 'node:sqlite';
@@ -11,6 +14,7 @@ const localTest = !process.env.VERCEL && !!process.env.AW_DB;
 if (!localTest && !process.env.TURSO_AUTH_TOKEN) throw new Error('Missing staging credential');
 const remote = !localTest;
 const db=remote ? stagingDatabase() : new DatabaseSync(process.env.AW_DB || 'staging.sqlite');
+export const database = () => db;
 await initializeAlliance(db);
 await db.exec('CREATE TABLE IF NOT EXISTS join_applications(reference TEXT PRIMARY KEY, request_id TEXT UNIQUE, application TEXT NOT NULL)');
 if(!(await db.prepare('PRAGMA table_info(join_applications)').all()).some(c=>c.name==='submitted_at')) await db.exec('ALTER TABLE join_applications ADD COLUMN submitted_at TEXT');
@@ -28,6 +32,17 @@ async function cleanExpiredApplications() {
 }
 import {unitPrice, catalog, placeOrder} from './journal-orders.mjs';
 await db.exec('CREATE TABLE IF NOT EXISTS journal_orders(reference TEXT PRIMARY KEY, request_id TEXT UNIQUE, details TEXT NOT NULL, submitted_at TEXT DEFAULT CURRENT_TIMESTAMP)');
+let operationsReady = false;
+if (localTest || adminTarget()) {
+  try {
+    await initializeNotifications(db);
+    await initializeOperations(db);
+    operationsReady = true;
+  } catch {
+    // An unavailable administration schema must not take checkout offline.
+    console.warn('order_administration_unavailable');
+  }
+}
 if(process.argv[2]==='lookup' && process.argv[3]?.startsWith('AW-ORDER-')){
  console.log(await db.prepare('SELECT reference,details,submitted_at FROM journal_orders WHERE reference=?').get(process.argv[3]) || 'Missing');process.exit();
 }
@@ -40,6 +55,11 @@ setInterval(()=>rates.clear(),60000).unref();
 export default async function handler(req,res){
  const reply=(code,data)=>{res.writeHead(code,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data))};
  try{
+ const url = new URL(req.url, 'https://localhost');
+ if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
+   if (!operationsReady) return reply(503,{});
+   return await admin(db,req,res,url);
+ }
  req.url = req.url.split('?')[0];
  if(req.method === 'GET' && req.url === '/api/alliance/directory') return reply(200,await directory(db));
  if(req.method==='GET' && req.url==='/api/journal/catalog') return reply(200,await catalog(db));
@@ -90,7 +110,7 @@ export default async function handler(req,res){
  if(req.url==='/api/alliance') return await submit(db,d,reply);
  const str=k=>typeof d[k]==='string'?d[k].trim():'';
  const name=str('name'),topic=str('topic'),phone=str('phone').replace(/[ ()-]/g,'').replace(/^0/,'+213');
- if(req.url==='/api/orders') return await placeOrder(db,d,reply);
+ if(req.url==='/api/orders') return await placeOrder(db,d,reply,operationsReady ? notifyAfterSave : null);
  const checks={name:name.length<=120&&/^[\p{L}][\p{L}\p{M} .’ʼ'-]*$/u.test(name),age:Number.isSafeInteger(d.age)&&d.age>=0,phone:/^\+213(?:[567]\d{8}|[1-4]\d{7})$/.test(phone),wilaya:Number.isInteger(d.wilaya)&&d.wilaya>=1&&d.wilaya<=69,topic:topic.length>0&&topic.length<=500,agree:d.agree===true};
  const errors=Object.keys(checks).filter(k=>!checks[k]);if(errors.length)return reply(422,{errors});
  if(!/^[a-f0-9-]{36}$/i.test(str('key')))return reply(400,{});
